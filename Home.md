@@ -6,17 +6,17 @@ A C# implementation of the "Authorization" scheme of the IETF Internet-Draft [Si
 
 # Contents
 
-### [Signing requests](Signing-requests.md)
-This page describes the configuration required to [signing requests](Signing-requests.md).
+### [Signing requests](Signing-requests)
+This page describes the configuration required to [signing requests](Signing-requests).
 
-### [Verifying signatures](Verify-signatures.md)
-This page describes the configuration required to [verify request signatures](Verify-signatures.md) manually, without middleware.
+### [Verifying signatures](Verify-signatures)
+This page describes the configuration required to [verify request signatures](Verify-signatures) manually, without middleware.
 
-### [ASP.NET Core authentication middleware](ASP.NET-Core-authentication-middleware.md)
-This page describes the configuration required to [verify request signatures using custom ASP.NET Core authentication middleware](ASP.NET-Core-authentication-middleware.md).
+### [ASP.NET Core authentication middleware](ASP.NET-Core-authentication-middleware)
+This page describes the configuration required to [verify request signatures using custom ASP.NET Core authentication middleware](ASP.NET-Core-authentication-middleware).
 
-### [OWIN authentication middleware](OWIN-authentication-middleware.md)
-This page describes the configuration required to [verify request signatures using custom OWIN authentication middleware](OWIN-authentication-middleware.md).
+### [OWIN authentication middleware](OWIN-authentication-middleware)
+This page describes the configuration required to [verify request signatures using custom OWIN authentication middleware](OWIN-authentication-middleware).
 
-### [Storing known clients](Storing-known-clients.md)
-This page describes scenarios for [storing clients and their secrets](Storing-known-clients.md).
+### [Storing known clients](Storing-known-clients)
+This page describes scenarios for [storing clients and their secrets](Storing-known-clients).
