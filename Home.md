@@ -6,17 +6,17 @@ A C# implementation of the "Authorization" scheme of the IETF Internet-Draft [Si
 
 # Contents
 
-### [Signing requests](Signing requests.md)
-This page describes the configuration required to [signing requests](Signing requests.md).
+### [Signing requests](Signing%20requests.md)
+This page describes the configuration required to [signing requests](Signing%20requests.md).
 
-### [Verifying signatures](Verify signatures.md)
-This page describes the configuration required to [verify request signatures](Verify signatures.md) manually, without middleware.
+### [Verifying signatures](Verify%20signatures.md)
+This page describes the configuration required to [verify request signatures](Verify%20signatures.md) manually, without middleware.
 
-### [ASP.NET Core authentication middleware](ASP.NET Core authentication middleware.md)
-This page describes the configuration required to [verify request signatures using custom ASP.NET Core authentication middleware](ASP.NET Core authentication middleware.md).
+### [ASP.NET Core authentication middleware](ASP.NET%20Core%20authentication%20middleware.md)
+This page describes the configuration required to [verify request signatures using custom ASP.NET Core authentication middleware](ASP.NET%20Core%20authentication%20middleware.md).
 
-### [OWIN authentication middleware](OWIN authentication middleware.md)
-This page describes the configuration required to [verify request signatures using custom OWIN authentication middleware](OWIN authentication middleware.md).
+### [OWIN authentication middleware](OWIN%20authentication%20middleware.md)
+This page describes the configuration required to [verify request signatures using custom OWIN authentication middleware](OWIN%20authentication%20middleware.md).
 
-### [Storing known clients](Storing known clients.md)
-This page describes scenarios for [storing clients and their secrets](Storing known clients.md).
+### [Storing known clients](Storing%20known%20clients.md)
+This page describes scenarios for [storing clients and their secrets](Storing%20known%20clients.md).
