@@ -6,17 +6,17 @@ A C# implementation of the "Authorization" scheme of the IETF Internet-Draft [Si
 
 # Contents
 
-### [Signing requests](SigningRequests.md)
-This page describes the configuration required to [signing requests](SigningRequests.md).
+### [Signing requests](Signing requests.md)
+This page describes the configuration required to [signing requests](Signing requests.md).
 
-### [Verifying signatures](VerifyingSignatures.md)
-This page describes the configuration required to [verify request signatures](VerifyingSignatures.md) manually, without middleware.
+### [Verifying signatures](Verify signatures.md)
+This page describes the configuration required to [verify request signatures](Verify signatures.md) manually, without middleware.
 
-### [ASP.NET Core authentication middleware](AspNetCoreAuthenticationMiddleware.md)
-This page describes the configuration required to [verify request signatures using custom ASP.NET Core authentication middleware](AspNetCoreAuthenticationMiddleware.md).
+### [ASP.NET Core authentication middleware](ASP.NET Core authentication middleware.md)
+This page describes the configuration required to [verify request signatures using custom ASP.NET Core authentication middleware](ASP.NET Core authentication middleware.md).
 
-### [OWIN authentication middleware](OwinAuthenticationMiddleware.md)
-This page describes the configuration required to [verify request signatures using custom ASP.NET OWIN authentication middleware](OwinAuthenticationMiddleware.md).
+### [OWIN authentication middleware](OWIN authentication middleware.md)
+This page describes the configuration required to [verify request signatures using custom OWIN authentication middleware](OWIN authentication middleware.md).
 
-### [Storing known clients](StoringKnownClients.md)
-This page describes scenarios for [storing clients and their secrets](StoringKnownClients.md).
+### [Storing known clients](Storing known clients.md)
+This page describes scenarios for [storing clients and their secrets](Storing known clients.md).
