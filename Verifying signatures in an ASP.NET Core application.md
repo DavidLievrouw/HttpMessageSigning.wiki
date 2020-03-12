@@ -1,5 +1,4 @@
-# HttpMessageSigning - Verifing signatures
-This page describes the configuration required to [verify request signatures](Verify-signatures) manually, without middleware.
+This page describes the configuration required to [verify signatures in an ASP.NET Core application](Verify-signatures-in-an-ASP.NET-Core-application).
 
 ## Basics
 The receiving party (the server) needs to verify the signature of the received request. It does this by inspecting the _Authorization_ header of the incoming request.
@@ -17,7 +16,15 @@ Upon failed verification, a response is returned that contains the cause of the 
 
 Samples are available in the repository source.
 
-## Configuration
+## Installation
+
+_Dalion.HttpMessageSigning.Verification.AspNetCore_ is a `netcoreapp3.1` package. Install into your ASP.NET Core project:
+
+```bash
+dotnet add package Dalion.HttpMessageSigning.Verification.AspNetCore
+```
+
+## Configuration without authentication middleware
 
 Add the following to your DI configuration:
 
@@ -54,7 +61,7 @@ See [storing clients and their secrets](Storing-known-clients) for more informat
 | ```SignatureAlgorithm``` | The signature algorithm that is used by the client to sign requests. See [Supported algorithms](Supported-algorithms). | ```new HMACSignatureAlgorithm("s3cr3t", HashAlgorithmName.SHA256)```
 | ```Claims``` | A list with additional claims that will be added to the _ClaimsPrincipal_, upon successful signature verification | ```new[] {new Claim("target-audience", "customers"), new Claim("role", "documents.read")}```
 
-## Usage
+## Usage without authentication middleware
 
 When configured, an _IRequestSignatureVerifier_ is registered in your composition root. Example usage in a web application:
 
@@ -89,14 +96,81 @@ public class HttpRequestSignatureParser {
 }
 ```
 
+The _ClaimsPrincipal_ will contain a number of claims:
+  - `appId`: The _KeyId_ of the client for which the signature was verified.
+  - `name`: The descriptive name of the client, as configured in the _Client_ settings.
+  - `version`: The version number of the signature verification library that performed the verification.
+  - Any additional claims that you configured in the _Client_ settings.
+
 This manual verification can be used in any kind of application. But most of the time, this will be used in [OWIN](http://owin.org) or [ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core).
 For your convenience, we provide middleware for each of those.
 
-We recommend you use:
-  - For .NET Framework >= 4.7.2: The [OWIN authentication middleware](OWIN-authentication-middleware).
-  - For ASP.NET Core: The [ASP.NET Core authentication middleware](ASP.NET-Core-authentication-middleware).
+## Configuration with authentication middleware
 
-[Contributions are appreciated](https://github.com/firstcontributions/first-contributions).
+Add the following to your DI configuration. Notice the additional lines to add registrations for the authentication middleware:
+
+```cs
+public void ConfigureServices(IServiceCollection services) {
+    services
+        ...
+        .AddHttpMessageSignatureVerification(provider => {
+            var clientStore = new InMemoryClientStore();
+            clientStore.Register(new Client(
+                new KeyId("e0e8dcd638334c409e1b88daf821d135"),
+                "HttpMessageSigningSampleHMAC",
+                SignatureAlgorithm.CreateForVerification("yumACY64r%hm"),
+                new Claim(SignedHttpRequestClaimTypes.Role, "users.read")));
+            return clientStore;
+        })
+		// Add registrations for authentication middleware
+        .AddAuthentication(SignedHttpRequestDefaults.AuthenticationScheme)
+        .AddSignedRequests(options => {
+            options.Realm = "Sample web application";
+        });
+}
+```
+
+The _AddHttpMessageSignatureVerification_ is the same as without authentication middleware.
+
+Add the following middleware in your application:
+
+```cs
+public void Configure(IApplicationBuilder app, IWebHostEnvironment env) {
+    app
+        ...
+        .UseAuthentication()
+        .UseAuthorization();
+}
+```
+
+## Usage with authentication middleware
+
+The above configuration enables custom authentication middleware in the ASP.NET Core pipeline. You can then use the features of ASP.NET Core authentication, e.g. using the `[Authorize]` attribute on controllers:
+
+```cs
+[ApiController]
+[Route("userinfo")]
+[Authorize]
+public class UserInfoController : Controller {
+    [HttpGet("")]
+    [Produces(MediaTypeNames.Application.Json)]
+    public IActionResult GetUserClaims() {
+        return Ok(User.Claims.Select(c => new {
+            c.Type, c.Value
+        }));
+    }
+}
+```
+
+When the signature verification succeeds, an _AuthenticationTicket_ with an authenticated _ClaimsPrincipal_ is produced. 
+
+The _ClaimsPrincipal_ will contain a number of claims:
+  - `appId`: The _KeyId_ of the client for which the signature was verified.
+  - `name`: The descriptive name of the client, as configured in the _Client_ settings.
+  - `version`: The version number of the signature verification library that performed the verification.
+  - Any additional claims that you configured in the _Client_ settings.
+
+When the signature verification fails, a 401 - Unauthorized response code is returned, including a `WWW-Authenticate` header.
 
 ## Digest header
 

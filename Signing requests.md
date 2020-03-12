@@ -1,4 +1,3 @@
-# HttpMessageSigning - Signing requests
 This page describes the configuration required to [signing requests](Signing-requests).
 
 ## Basics
@@ -9,6 +8,14 @@ Authorization="SignedHttpRequest keyId=\"e0e8dcd638334c409e1b88daf821d135\",algo
 ```
 
 Samples are available in the repository source.
+
+## Installation
+
+_Dalion.HttpMessageSigning.Signing_ is a `netstandard2.0` package. Install into your .NET Framework or .NET Core project:
+
+```bash
+dotnet add package Dalion.HttpMessageSigning.Signing
+```
 
 ## Configuration
 

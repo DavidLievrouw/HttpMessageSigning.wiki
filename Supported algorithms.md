@@ -1,4 +1,3 @@
-# HttpMessageSigning - Supported algorithms
 This page describes the [supported encryption algorithms](Supported-algorithms).
 
 ## Basics
