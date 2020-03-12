@@ -37,7 +37,7 @@ The _SigningSettings_ provide the ability to configure the way that messages are
 | Property | Required | Description | Example value | 
 | ------ | ------ | ------ | ------ |
 | ```SignatureAlgorithm``` | yes | The signature algorithm that is used to perform the signing. See [Supported algorithms](#supported-algorithms). | ```new HMACSignatureAlgorithm("s3cr3t", HashAlgorithmName.SHA256)```
-| ```Expires``` | false | The timespan after which the signature is considered expired by the server | ```TimeSpan.FromMinutes(5)```
+| ```Expires``` | false | The timespan after which the signature is considered expired by the server. | ```TimeSpan.FromMinutes(5)```
 | ```DigestHashAlgorithm``` | no | The hash algorithm that is used to calculate the digest header value. See [Digest header](#digest-header). | ```HashAlgorithmName.SHA384```
 | ```Headers``` | no | The additional headers that should also be included in the signature calculation. | ```new []{(HeaderName)"dalion-app-id" }```
 | ```Events``` | no | Adds the ability to configure callbacks when requests are signed. | ``` (message, settings) => {settings.Expires = TimeSpan.FromHours(3); return Task.CompletedTask;} ```
