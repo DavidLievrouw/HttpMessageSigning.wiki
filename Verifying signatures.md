@@ -39,6 +39,8 @@ public static void ConfigureServices(IServiceCollection services) {
 
 This method registers an _IClientStore_ instance. This store contains a list of all known clients, and their signature settings.
 
+Multiple overloads of _AddHttpMessageSignatureVerification_ are available. Use the one that suits you best.
+
 There are several implementations of the _IClientStore_. The _InMemoryClientStore_ in included in the _Verification_ core package. 
 You can also roll your own, by implementing the interface. [Contributions are appreciated](https://github.com/firstcontributions/first-contributions).
 
@@ -46,7 +48,7 @@ A _Client_ represents a known application (by the server). It also contains the 
 See [storing clients and their secrets](Storing-known-clients) for more information.
 
 | Property | Description | Example value | 
-| ------ | ------ | ------ | ------ |
+| ------ | ------ | ------ |
 | ```KeyId``` | An opaque string that is used by the server to identify the known client. | ```new KeyId("e0e8dcd638334c409e1b88daf821d135")```
 | ```Name``` | A descriptive name of the client. | ```"My client application"```
 | ```SignatureAlgorithm``` | The signature algorithm that is used by the client to sign requests. See [Supported algorithms](Supported-algorithms). | ```new HMACSignatureAlgorithm("s3cr3t", HashAlgorithmName.SHA256)```

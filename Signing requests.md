@@ -42,6 +42,9 @@ The _SigningSettings_ provide the ability to configure the way that messages are
 | ```Headers``` | no | The additional headers that should also be included in the signature calculation. | ```new []{(HeaderName)"dalion-app-id" }```
 | ```Events``` | no | Adds the ability to configure callbacks when requests are signed. | ``` (message, settings) => {settings.Expires = TimeSpan.FromHours(3); return Task.CompletedTask;} ```
 
+
+Multiple overloads of _AddHttpMessageSigning_ are available. Use the one that suits you best.
+
 ## Usage
 
 When configured, a _RequestSignerFactory_ is registered in your composition root. Example usage:
