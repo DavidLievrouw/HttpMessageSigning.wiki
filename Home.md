@@ -9,6 +9,9 @@ A C# implementation of the "Authorization" scheme of the IETF Internet-Draft [Si
 ### [Signing requests](Signing-requests)
 This page describes the configuration required to [signing requests](Signing-requests).
 
+### [Supported encryption algorithms](Supported-algorithms)
+This page describes the [supported encryption algorithms](Supported-algorithms).
+
 ### [Verifying signatures](Verify-signatures)
 This page describes the configuration required to [verify request signatures](Verify-signatures) manually, without middleware.
 
