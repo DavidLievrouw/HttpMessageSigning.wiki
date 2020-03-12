@@ -20,3 +20,10 @@ This page describes the configuration required to [verify request signatures usi
 
 ### [Storing known clients](Storing-known-clients)
 This page describes scenarios for [storing clients and their secrets](Storing-known-clients).
+
+# Help wanted
+
+Want to contribute? We need help in the following domains.
+
+- Improve the documentation.
+- Performance testing and optimization.
