@@ -12,11 +12,11 @@ This page describes the configuration required to [signing requests](Signing-req
 #### [Supported encryption algorithms](Supported-algorithms)
 This page describes the [supported encryption algorithms](Supported-algorithms).
 
-#### [Verifying signatures in an ASP.NET Core application](Verify-signatures-in-an-ASP.NET-Core-application)
-This page describes the configuration required to [verify signatures in an ASP.NET Core application](Verify-signatures-in-an-ASP.NET-Core-application).
+#### [Verifying signatures in an ASP.NET Core application](Verifying-signatures-in-an-ASP.NET-Core-application)
+This page describes the configuration required to [verify signatures in an ASP.NET Core application](Verifying-signatures-in-an-ASP.NET-Core-application).
 
-#### [Verifying signatures in an OWIN application](Verify-signatures-in-an-OWIN-application)
-This page describes the configuration required to [verify signatures in an OWIN application](Verify-signatures-in-an-OWIN-application).
+#### [Verifying signatures in an OWIN application](Verifying-signatures-in-an-OWIN-application)
+This page describes the configuration required to [verify signatures in an OWIN application](Verifying-signatures-in-an-OWIN-application).
 
 #### [Storing known clients](Storing-known-clients)
 This page describes scenarios for [storing clients and their secrets](Storing-known-clients).
