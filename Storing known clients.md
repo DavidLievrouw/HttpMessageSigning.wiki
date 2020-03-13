@@ -13,7 +13,7 @@ We currently provide two implementations of a _Client Store_:
 
 More implementations could be added in the future, and you can to roll your own.
 
-## Configure InMemoryClientStore`
+## Configure InMemoryClientStore
 
 The `InMemoryClientStore` is included in the `Dalion.HttpMessageSigning.Verification` package. You do not need to install anything else.
 
@@ -50,12 +50,13 @@ public class ClientCreator {
         _clientStore = clientStore ?? throw new ArgumentNullException(nameof(clientStore));
     }
 
-    public Task Create(KeyId keyId, string secret) {
+    public Task Create(KeyId keyId, string name, string secret) {
         if (string.IsNullOrEmpty(secret)) throw new ArgumentException("Value cannot be null or empty.", nameof(secret));
+        if (string.IsNullOrEmpty(name)) throw new ArgumentException("Value cannot be null or empty.", nameof(name));
         
         var newClient = new Client(
             keyId,
-            "HttpMessageSigningSampleHMAC",
+            name,
             SignatureAlgorithm.CreateForVerification(secret, HashAlgorithmName.SHA512),
             new Claim(SignedHttpRequestClaimTypes.Role, "user.read"));
 
@@ -66,7 +67,7 @@ public class ClientCreator {
 
 Obviously, we do not recommend storing sensitive keys and secrets in your source code, as the samples do.
 
-## Configure MongoDbClientStore`
+## Configure MongoDbClientStore
 
 The `MongoDbClientStore` is included in the _Dalion.HttpMessageSigning.Verification.MongoDb package. That's a `netstandard2.0` package. Install into your .NET Core or .NET Framework project:
 
@@ -80,7 +81,7 @@ or
 PM> Install-Package Dalion.HttpMessageSigning.Verification.MongoDb
 ```
 
-Register it in your IoC container:
+And register it in your IoC container:
 
 ```cs
 public void ConfigureServices(IServiceCollection services) {
