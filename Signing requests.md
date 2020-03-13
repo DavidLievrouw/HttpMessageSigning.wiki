@@ -17,6 +17,12 @@ _Dalion.HttpMessageSigning.Signing_ is a `netstandard2.0` package. Install into 
 dotnet add package Dalion.HttpMessageSigning.Signing
 ```
 
+or
+
+```ps
+PM> Install-Package Dalion.HttpMessageSigning.Signing
+```
+
 ## Configuration
 
 Add the following to your DI configuration:
