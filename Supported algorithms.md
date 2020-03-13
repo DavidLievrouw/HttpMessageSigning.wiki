@@ -1,4 +1,4 @@
-This page describes the [supported encryption algorithms](Supported-algorithms).
+This page describes the [supported cryptographic algorithms](Supported-algorithms).
 
 ## Basics
 
@@ -73,7 +73,8 @@ public static void ConfigureServices(IServiceCollection services) {
         .AddHttpMessageSigning(
             new KeyId("4d8f14b6c4184dc1b677c88a2b60bfd2"),
             provider => new SigningSettings {
-                SignatureAlgorithm = SignatureAlgorithm.CreateForSigning(cert)
+                SignatureAlgorithm = SignatureAlgorithm.CreateForSigning(cert),
+				...
             });
 }
 ```

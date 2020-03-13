@@ -1,20 +1,4 @@
-This page describes the configuration required to [verify signatures in an ASP.NET Core application](Verify-signatures-in-an-ASP.NET-Core-application).
-
-## Basics
-The receiving party (the server) needs to verify the signature of the received request. It does this by inspecting the _Authorization_ header of the incoming request.
-
-```
-Authorization="SignedHttpRequest keyId=\"e0e8dcd638334c409e1b88daf821d135\",algorithm=\"hmac-sha256\",created=1584002579,expires=1584002639,headers=\"(request-target) dalion-app-id date digest\",signature=\"Aicb7f9SKhD8aQAiA6ywM/+cu1g69hgjXZi5XVtwzog=\""
-```
-
-The authorization header contains a _KeyId_, which the server can use to identity the client that is sending the request. In its configuration, it can query the configuration of the client, so that signature verification can occur.
-
-Verification occurs by recalculating the signature, based on the incoming request and the signing settings of the client. When the calculated signature matches the one that is in the incoming request, the signature is considered to be verified.
-
-Upon successful verification, a response is returned that contains a _ClaimsPrincipal_. It contains claims that can be used in authorization code on the server.
-Upon failed verification, a response is returned that contains the cause of the failure. This is useful for logging purposes.
-
-Samples are available in the repository source.
+This page describes the configuration required to [verify signatures in an ASP.NET Core application](Verifying-signatures-in-an-ASP.NET-Core-application).
 
 ## Installation
 
@@ -96,12 +80,6 @@ public class HttpRequestSignatureParser {
 }
 ```
 
-The _ClaimsPrincipal_ will contain a number of claims:
-  - `appId`: The _KeyId_ of the client for which the signature was verified.
-  - `name`: The descriptive name of the client, as configured in the _Client_ settings.
-  - `version`: The version number of the signature verification library that performed the verification.
-  - Any additional claims that you configured in the _Client_ settings.
-
 This manual verification can be used in any kind of application. But most of the time, this will be used in [OWIN](http://owin.org) or [ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core).
 For your convenience, we provide middleware for each of those.
 
@@ -164,21 +142,8 @@ public class UserInfoController : Controller {
 
 When the signature verification succeeds, an _AuthenticationTicket_ with an authenticated _ClaimsPrincipal_ is produced. 
 
-The _ClaimsPrincipal_ will contain a number of claims:
-  - `appId`: The _KeyId_ of the client for which the signature was verified.
-  - `name`: The descriptive name of the client, as configured in the _Client_ settings.
-  - `version`: The version number of the signature verification library that performed the verification.
-  - Any additional claims that you configured in the _Client_ settings.
-
 When the signature verification fails, a 401 - Unauthorized response code is returned, including a `WWW-Authenticate` header.
 
-## Digest header
+## Samples
 
-This library has the ability to verify that the request body has not been tampered with. It uses a _Digest_ header for this. 
-
-```
-Digest="SHA-256=RA1E8y/pYWwNhV2Emk+DxFNr9m9P4N/SlMsEOBfgsGc="
-```
-
-When the client sends a _Digest_ header with the request, and it is part of the verified _Headers_ (according to the _Authorization_ header value), this value will also be verified.
-
+A sample is available in the repository source: [ASP.NET Core web application (.NET Core 3.1)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/AspNetCoreWebApplication)

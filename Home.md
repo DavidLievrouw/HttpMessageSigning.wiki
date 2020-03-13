@@ -9,8 +9,11 @@ A C# implementation of the "Authorization" scheme of the IETF Internet-Draft [Si
 #### [Signing requests](Signing-requests)
 This page describes the configuration required to [signing requests](Signing-requests).
 
-#### [Supported encryption algorithms](Supported-algorithms)
-This page describes the [supported encryption algorithms](Supported-algorithms).
+#### [Supported cryptographic algorithms](Supported-algorithms)
+This page describes the [supported cryptographic algorithms](Supported-algorithms).
+
+#### [Verifying signatures basics](Verifying-signatures-basics)
+This page describes the [verify signatures basics](Verifying-signatures-basics).
 
 #### [Verifying signatures in an ASP.NET Core application](Verifying-signatures-in-an-ASP.NET-Core-application)
 This page describes the configuration required to [verify signatures in an ASP.NET Core application](Verifying-signatures-in-an-ASP.NET-Core-application).
@@ -23,8 +26,10 @@ This page describes scenarios for [storing clients and their secrets](Storing-kn
 
 # Help wanted
 
-Want to contribute? We need help in the following domains.
+Want to [contribute](https://github.com/firstcontributions/first-contributions)? We need help in the following domains.
 
+- Additional target stacks for verification: [WebApi](https://dotnet.microsoft.com/apps/aspnet/apis), [NancyFx](http://nancyfx.org), ...
+- Additional target stacks for storing clients: [SQL Server](https://www.microsoft.com/en-us/sql-server/sql-server-2019), [Redis](https://redis.io), [Azure Key Vault](https://azure.microsoft.com/en-us/services/key-vault/), ...
 - Improve the documentation.
 - Performance testing and optimization.
 - Security review and testing.

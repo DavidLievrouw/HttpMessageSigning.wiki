@@ -1,0 +1,45 @@
+This page describes the [verify signatures basics](Verifying-signatures-basics).
+
+## Header
+The receiving party (the server) needs to verify the signature of the received request. It does this by inspecting the _Authorization_ header of the incoming request.
+
+An example value:
+```
+Authorization="SignedHttpRequest keyId=\"e0e8dcd638334c409e1b88daf821d135\",algorithm=\"hmac-sha256\",created=1584002579,expires=1584002639,headers=\"(request-target) dalion-app-id date digest\",signature=\"Aicb7f9SKhD8aQAiA6ywM/+cu1g69hgjXZi5XVtwzog=\""
+```
+
+## Verification
+The authorization header contains a _KeyId_, which the server can use to identity the client that is sending the request. In its configuration, it can query the configuration of the client, so that signature verification can occur.
+
+Verification occurs by recalculating the signature, based on the incoming request and the signing settings of the client. When the calculated signature matches the one that is in the incoming request, the signature is considered to be verified.
+
+Upon successful verification, a response is returned that contains a _ClaimsPrincipal_.
+The _ClaimsPrincipal_ will contain a number of claims:
+  - `appId`: The _KeyId_ of the client for which the signature was verified.
+  - `name`: The descriptive name of the client, as configured in the _Client_ settings.
+  - `version`: The version number of the signature verification library that performed the verification.
+  - Any additional claims that you configured in the _Client_ settings.
+
+Upon failed verification, a response is returned that contains the cause of the failure. This is useful for logging purposes.
+Web applications should return a 401 - Unauthorized response code, including a `WWW-Authenticate` header.
+
+We created authentication middleware for [ASP.NET Core](Verifying-signatures-in-an-ASP.NET-Core-application) and [OWIN](Verifying-signatures-in-an-OWIN-application).
+
+## Digest header
+
+This library has the ability to verify that the request body has not been tampered with. It uses a _Digest_ header for this. 
+
+```
+Digest="SHA-256=RA1E8y/pYWwNhV2Emk+DxFNr9m9P4N/SlMsEOBfgsGc="
+```
+
+When the client sends a _Digest_ header with the request, and it is part of the verified _Headers_ (according to the _Authorization_ header value), this value will also be verified.
+
+## Samples
+
+Samples are available in the repository source:
+  - [Console application (.NET Core 3.1)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/Console)
+  - [ASP.NET Core web application (.NET Core 3.1)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/AspNetCoreWebApplication)
+  - [OWIN web application (.NET Framework 4.7.2)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/OwinApplication)
+
+[Contribute](https://github.com/firstcontributions/first-contributions).
