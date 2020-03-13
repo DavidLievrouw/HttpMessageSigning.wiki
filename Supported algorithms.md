@@ -11,6 +11,7 @@ You configure it by:
 ## Symmetric key
 We support [HMAC](https://en.wikipedia.org/wiki/HMAC) as symmetric cryptographic algorithm. Client and server share the secret of the client. This is the easiest set-up, but it comes with a greater security risk, because multiple parties know about the secret.
 
+#### For signing
 ```cs
 public static void ConfigureServices(IServiceCollection services) {
     services
@@ -32,11 +33,37 @@ You can also just "new up" a SignatureAlgorithm, if you prefer:
 var signatureAlgorithm = new HMACSignatureAlgorithm("yumACY64r%hm", HashAlgorithmName.SHA512);
 ```
 
+#### For verification
+```cs
+public static void ConfigureServices(IServiceCollection services) {
+    services
+        ...
+        .AddHttpMessageSignatureVerification(provider => {
+            ...
+            clientStore.Register(new Client(
+                new KeyId("e0e8dcd638334c409e1b88daf821d135"),
+                "HttpMessageSigningSampleHMAC",
+                SignatureAlgorithm.CreateForVerification("yumACY64r%hm"),
+                ...);
+            return clientStore;
+        });
+}
+```
+
+Several overloads of the _CreateForVerification_ method are available. Use the one that suits you best.
+
+You can also just "new up" a SignatureAlgorithm, if you prefer:
+
+```cs
+var signatureAlgorithm = new HMACSignatureAlgorithm("yumACY64r%hm", HashAlgorithmName.SHA512);
+```
+
 ## Asymmetric key
 If you do not want to share your private symmetric key between client and server, you can use the [RSA](https://en.wikipedia.org/wiki/RSA_(cryptosystem)) asymmetric cryptographic algorithm. Most usages use an X.509 certificate.
 
 The advantage of this approach is that the server only needs to know the public key of the client. The client is the only party that knows about the private key, so that's inherently more secure.
 
+### For signing
 ```cs
 public static void ConfigureServices(IServiceCollection services) {
     var cert = new X509Certificate2(File.ReadAllBytes("./dalion.local.pfx"), "CertP@ss123", X509KeyStorageFlags.Exportable);
@@ -62,6 +89,37 @@ var privateKeyParams = cert.GetRSAPrivateKey().ExportParameters(true);
 var signatureAlgorithm = new RSASignatureAlgorithm(HashAlgorithmName.SHA256, publicKeyParams, privateKeyParams);
 ```
 
+### For verification
+```cs
+public static void ConfigureServices(IServiceCollection services) {
+    var cert = new X509Certificate2(File.ReadAllBytes("./dalion.local.pfx"), "CertP@ss123", X509KeyStorageFlags.Exportable);
+    
+    services
+	    ...
+        .AddHttpMessageSignatureVerification(provider => {
+            var clientStore = new InMemoryClientStore();
+            clientStore.Register(new Client(
+                new KeyId("4d8f14b6c4184dc1b677c88a2b60bfd2"),
+                "HttpMessageSigningSampleRSA",
+                SignatureAlgorithm.CreateForVerification(cert),
+                ...);
+            return clientStore;
+        });
+}
+```
+
+Several overloads of the _CreateForVerification_ method are available. Use the one that suits you best.
+
+You can also just "new up" a SignatureAlgorithm, if you prefer:
+
+```cs
+var cert = new X509Certificate2(File.ReadAllBytes("./dalion.local.pfx"), "CertP@ss123", X509KeyStorageFlags.Exportable);
+var publicKeyParams = cert.GetRSAPublicKey().ExportParameters(false);
+var privateKeyParams = cert.GetRSAPrivateKey().ExportParameters(true);
+var signatureAlgorithm = new RSASignatureAlgorithm(HashAlgorithmName.SHA256, publicKeyParams, privateKeyParams);
+```
+
+## Future
 This enables another use-case: When the client sends its public key with the request, the sever doesn't have to know the client beforehand. The server can just verify the signature using the key that the client sent.
 This way, clients can register themselves with the server, without the server needing to know the clients beforehand. 
 
