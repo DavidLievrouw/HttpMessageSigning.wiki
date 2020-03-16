@@ -3,11 +3,11 @@ This page describes scenarios for [storing clients and their secrets](Storing-kn
 ## Basics
 
 When validating signatures, the server will calculate the expected signature, and compare it to the one that was sent by the client.
-To do this, the server needs to be aware of the signing settings and configuration of that client. We need a _store_, which contains a list of known _clients_, with their signing configuration: A _Client Store_.
+To do this, the server needs to be aware of the signing settings and configuration of that client. We need a _store_, which contains a list of known _clients_, with their signing configuration: A _ClientStore_.
 
 A signature contains a _KeyId_ value, that can be used to uniquely identify the client that sends the request. The server will use that value to look up the registered _Client_.
 
-We currently provide two implementations of a _Client Store_:
+We currently provide two implementations of a _ClientStore_:
   - `InMemoryClientStore`
   - `MongoDbClientStore`
 
@@ -69,7 +69,7 @@ Obviously, we do not recommend storing sensitive keys and secrets in your source
 
 ## Configure MongoDbClientStore
 
-The `MongoDbClientStore` is included in the _Dalion.HttpMessageSigning.Verification.MongoDb package. That's a `netstandard2.0` package. Install into your .NET Core or .NET Framework project:
+The `MongoDbClientStore` is included in the _Dalion.HttpMessageSigning.Verification.MongoDb_ package. That's a `netstandard2.0` package. Install into your .NET Core or .NET Framework project:
 
 ```bash
 dotnet add package Dalion.HttpMessageSigning.Verification.MongoDb
