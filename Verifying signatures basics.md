@@ -35,6 +35,16 @@ Digest="SHA-256=RA1E8y/pYWwNhV2Emk+DxFNr9m9P4N/SlMsEOBfgsGc="
 
 When the client sends a _Digest_ header with the request, and it is part of the verified _Headers_ (according to the _Authorization_ header value), this value will also be verified.
 
+## Logging
+Several services have an optional dependency to `ILogger<T>`, of the [Microsoft.Extensions.Logging](https://www.nuget.org/packages/Microsoft.Extensions.Logging/) package.
+When logging is configured in a consuming application, messages about the signing and verifying of requests will be logged. 
+
+This configuration is optional, signing and verifying will not throw an `Exception` when the logging configuration is missing.
+
+You can wire up a logging framework of your choice in the consuming application.
+
+[More information about logging in .NET Core](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/logging/?view=aspnetcore-3.1).
+
 ## Samples
 
 Samples are available in the repository source:

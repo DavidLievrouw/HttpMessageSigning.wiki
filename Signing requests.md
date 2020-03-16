@@ -58,6 +58,16 @@ The _SigningSettings_ provide the ability to configure the way that messages are
 
 Multiple overloads of _AddHttpMessageSigning_ are available. Use the one that suits you best.
 
+## Logging
+Several services have an optional dependency to `ILogger<T>`, of the [Microsoft.Extensions.Logging](https://www.nuget.org/packages/Microsoft.Extensions.Logging/) package.
+When logging is configured in a consuming application, messages about the signing and verifying of requests will be logged. 
+
+This configuration is optional, signing and verifying will not throw an `Exception` when the logging configuration is missing.
+
+You can wire up a logging framework of your choice in the consuming application.
+
+[More information about logging in .NET Core](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/logging/?view=aspnetcore-3.1).
+
 ## Usage
 
 When configured, a _RequestSignerFactory_ is registered in your composition root. Example usage:
