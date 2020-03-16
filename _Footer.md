@@ -1,1 +1,1 @@
-[HttpMessageSigning](https://github.com/DavidLievrouw/HttpMessageSigning) | [Dalion](https://www.dalion.eu) | David Lievrouw
+[HttpMessageSigning](https://github.com/DavidLievrouw/HttpMessageSigning) | David Lievrouw [<img align="right" src="https://dalion.eu/dalion128.png" width="48">](https://www.dalion.eu)
