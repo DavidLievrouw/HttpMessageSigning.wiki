@@ -59,6 +59,8 @@ The client is expected to make this value part of the signature string hash, so 
 
 This is an optional feature. When the client does not specify a `nonce` value, this check does not occur.
 
+The time span during which a `nonce` value is considered to be blocked, is configured when you configure a known `Client`.
+
 ## Samples
 
 Samples are available in the repository source:
