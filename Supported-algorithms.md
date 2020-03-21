@@ -124,4 +124,4 @@ var signatureAlgorithm = new RSASignatureAlgorithm(HashAlgorithmName.SHA256, pub
 This enables another use-case: When the client sends its public key with the request, the sever doesn't have to know the client beforehand. The server can just verify the signature using the key that the client sent.
 This way, clients can register themselves with the server, without the server needing to know the clients beforehand. 
 
-Want it? [Contribute](https://github.com/firstcontributions/first-contributions)!
+We would appreciate [contributions](https://github.com/firstcontributions/first-contributions) in this space.
