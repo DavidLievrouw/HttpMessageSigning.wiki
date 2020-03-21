@@ -22,13 +22,14 @@ public static void ConfigureServices(IServiceCollection services) {
                 new KeyId("e0e8dcd638334c409e1b88daf821d135"),
                 "HttpMessageSigningSampleHMAC",
                 SignatureAlgorithm.CreateForVerification("yumACY64r%hm"),
+                TimeSpan.FromMinutes(3),
                 new Claim(SignedHttpRequestClaimTypes.Role, "users.read")));
             return clientStore;
         });
 }
 ```
 
-This method registers an _IClientStore_ instance. This store contains a list of all known clients, and their signature settings.
+This method registers an in-memory _IClientStore_ instance. This store contains a list of all known clients, and their signature settings.
 
 Multiple overloads of _AddHttpMessageSignatureVerification_ are available. Use the one that suits you best.
 
@@ -43,6 +44,7 @@ See [storing clients and their secrets](Storing-known-clients) for more informat
 | ```KeyId``` | An opaque string that is used by the server to identify the known client. | ```new KeyId("e0e8dcd638334c409e1b88daf821d135")```
 | ```Name``` | A descriptive name of the client. | ```"My client application"```
 | ```SignatureAlgorithm``` | The signature algorithm that is used by the client to sign requests. See [Supported algorithms](Supported-algorithms). | ```new HMACSignatureAlgorithm("s3cr3t", HashAlgorithmName.SHA256)```
+| ```NonceLifetime``` | The time span during which a nonce value is considered to be blocked. | ```TimeSpan.FromMinutes(5)```
 | ```Claims``` | A list with additional claims that will be added to the _ClaimsPrincipal_, upon successful signature verification | ```new[] {new Claim("target-audience", "customers"), new Claim("role", "documents.read")}```
 
 ## Usage without authentication middleware
@@ -97,6 +99,7 @@ public void ConfigureServices(IServiceCollection services) {
                 new KeyId("e0e8dcd638334c409e1b88daf821d135"),
                 "HttpMessageSigningSampleHMAC",
                 SignatureAlgorithm.CreateForVerification("yumACY64r%hm"),
+                TimeSpan.FromMinutes(3),
                 new Claim(SignedHttpRequestClaimTypes.Role, "users.read")));
             return clientStore;
         })
