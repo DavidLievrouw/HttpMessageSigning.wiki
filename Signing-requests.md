@@ -1,10 +1,12 @@
 This page describes the configuration required to [signing requests](Signing-requests).
 
 ## Basics
-When signing a request message, an _Authorization_ header is added to a http request. Using this header, the server can verify that it is sent by the known client, and that the content has not been tampered with.
+When signing a request message, an _Authorization_ header is set in a http request. Using this header, the server can verify that it is sent by the known client, and that the content has not been tampered with.
+
+The signing will result in a request header that will look like:
 
 ```
-Authorization="SignedHttpRequest keyId=\"e0e8dcd638334c409e1b88daf821d135\",algorithm=\"hmac-sha256\",created=1584002579,expires=1584002639,headers=\"(request-target) dalion-app-id date digest\",signature=\"Aicb7f9SKhD8aQAiA6ywM/+cu1g69hgjXZi5XVtwzog=\""
+Authorization="SignedHttpRequest SignedHttpRequest keyId=\"e0e8dcd638334c409e1b88daf821d135\",algorithm=\"hmac-sha256\",created=1584806516,expires=1584806576,headers=\"(request-target) dalion-app-id date digest\",nonce=\"38brRy8BLUajMbUqWumXPg\",signature=\"DUKQVjiirGMMaMOy9qIwKMro46R3BlLsvUQkw1/8sKQ=\""
 ```
 
 Samples are available in the repository source.
@@ -36,6 +38,7 @@ public static void ConfigureServices(IServiceCollection services) {
             provider => new SigningSettings {
                 SignatureAlgorithm = SignatureAlgorithm.CreateForSigning("yumACY64r%hm"),
                 DigestHashAlgorithm = HashAlgorithmName.SHA256,
+                EnableNonce = true,
                 Expires = TimeSpan.FromMinutes(1),
                 Headers = new [] {
                     (HeaderName)"Dalion-App-Id"
@@ -47,13 +50,14 @@ public static void ConfigureServices(IServiceCollection services) {
 The _KeyId_ is an opaque string that is used by the server to identify the known client. It should be unique for every client application.
 The _SigningSettings_ provide the ability to configure the way that messages are signed.
 
-| Property | Required | Description | Example value | 
-| ------ | ------ | ------ | ------ |
-| ```SignatureAlgorithm``` | yes | The signature algorithm that is used to perform the signing. See [Supported algorithms](Supported-algorithms). | ```new HMACSignatureAlgorithm("s3cr3t", HashAlgorithmName.SHA256)```
-| ```Expires``` | false | The timespan after which the signature is considered expired by the server. | ```TimeSpan.FromMinutes(5)```
-| ```DigestHashAlgorithm``` | no | The hash algorithm that is used to calculate the digest header value. See [Digest header](#digest-header). | ```HashAlgorithmName.SHA384```
-| ```Headers``` | no | The additional headers that should also be included in the signature calculation. | ```new []{(HeaderName)"dalion-app-id" }```
-| ```Events``` | no | Adds the ability to configure callbacks when requests are signed. | ``` (message, settings) => {settings.Expires = TimeSpan.FromHours(3); return Task.CompletedTask;} ```
+| Property | Required | Description | Default value | Example value | 
+| ------ | ------ | ------ | ------ | ------ |
+| ```SignatureAlgorithm``` | yes | The signature algorithm that is used to perform the signing. See [Supported algorithms](Supported-algorithms). | [none] | ```new HMACSignatureAlgorithm("s3cr3t", HashAlgorithmName.SHA256)```
+| ```Expires``` | no | The timespan after which the signature is considered expired by the server. | ```TimeSpan.FromMinutes(5)``` | ```TimeSpan.FromMinutes(5)```
+| ```EnableNonce``` | no | A value indicating whether a ´Nonce´ value will be added to the request. | ```true``` | ```true```
+| ```DigestHashAlgorithm``` | no | The hash algorithm that is used to calculate the digest header value. See [Digest header](#digest-header). | [digest disabled] | ```HashAlgorithmName.SHA384```
+| ```Headers``` | no | The additional headers that should also be included in the signature calculation. | ```Array.Empty<HeaderName>()``` | ```new []{(HeaderName)"dalion-app-id" }```
+| ```Events``` | no | Adds the ability to configure callbacks when requests are signed. | [none] | ``` (message, settings) => {settings.Expires = TimeSpan.FromHours(3); return Task.CompletedTask;} ```
 
 
 Multiple overloads of _AddHttpMessageSigning_ are available. Use the one that suits you best.
@@ -125,6 +129,8 @@ public static void ConfigureServices(IServiceCollection services) {
 ```
 
 For more information about delegating handlers, read this [article](https://www.stevejgordon.co.uk/httpclientfactory-aspnetcore-outgoing-request-middleware-pipeline-delegatinghandlers).
+
+Since version 3.0.0, a delegating handler is included in the _Signing_ package: `HttpRequestSigningHandler`. You can use that one, or write your own.
 
 ## Digest header
 
