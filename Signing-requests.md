@@ -146,3 +146,18 @@ When set to a valid _HashAlgorithmName_ (e.g. ```HashAlgorithmName.SHA256```), t
 When verifying, the server will perform the same calculation, to verify that the body of the request has not been changed by a third party.
 
 This functionality is disabled by default, enable it by setting the _DigestHashAlgorithm_ property of the _SigningSettings_ to a non-default value.
+
+## Nonce value
+
+A new feature in v3.0.0 of this package is the ability to add a `Nonce` value. This is a unique value, per signature, that is sent in the _Authorization_ header. It is also taken into account when generating the signature string.
+
+```
+nonce="38brRy8BLUajMbUqWumXPg",signature="DUKQVjiirGMMaMOy9qIwKMro46R3BlLsvUQkw1/8sKQ="
+```
+
+This is used to prevent [replay attacks](https://en.wikipedia.org/wiki/Replay_attack): The server will keep a record of the received nonce values. When a request is received and verified, but the nonce value has already been processed by the server in the past, signature verification will fail. 
+This also means that retries in client code will need to be re-signed.
+
+Because the `Nonce` value is taken into account when generating the signature string, a malicious party is unable to change the nonce value in the _Authorization_ header. Signature string verification will fail.
+
+You can enable or disable this behavior by setting the `EnableNonce` property of `SigningSettings`.
