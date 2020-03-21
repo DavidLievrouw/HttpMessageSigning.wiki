@@ -5,7 +5,7 @@ The receiving party (the server) needs to verify the signature of the received r
 
 An example value:
 ```
-Authorization="SignedHttpRequest keyId=\"e0e8dcd638334c409e1b88daf821d135\",algorithm=\"hmac-sha256\",created=1584002579,expires=1584002639,headers=\"(request-target) dalion-app-id date digest\",signature=\"Aicb7f9SKhD8aQAiA6ywM/+cu1g69hgjXZi5XVtwzog=\""
+Authorization="SignedHttpRequest SignedHttpRequest keyId=\"e0e8dcd638334c409e1b88daf821d135\",algorithm=\"hmac-sha256\",created=1584806516,expires=1584806576,headers=\"(request-target) dalion-app-id date digest\",nonce=\"38brRy8BLUajMbUqWumXPg\",signature=\"DUKQVjiirGMMaMOy9qIwKMro46R3BlLsvUQkw1/8sKQ=\""
 ```
 
 ## Verification
@@ -44,6 +44,20 @@ This configuration is optional, signing and verifying will not throw an `Excepti
 You can wire up a logging framework of your choice in the consuming application.
 
 [More information about logging in .NET Core](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/logging/?view=aspnetcore-3.1).
+
+## Nonce
+
+A client has the option to specify a `Nonce` value.
+
+```
+nonce="38brRy8BLUajMbUqWumXPg"
+```
+
+This value is used by the server to prevent [replay attacks](https://en.wikipedia.org/wiki/Replay_attack). The server will accept a `nonce` value only once. When it is received again, the server will reject the signature.
+
+The client is expected to make this value part of the signature string hash, so that it cannot be modified by a malicious party.
+
+This is an optional feature. When the client does not specify a `nonce` value, this check does not occur.
 
 ## Samples
 
