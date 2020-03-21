@@ -29,6 +29,7 @@ public static class IocStartup {
                     new KeyId("e0e8dcd638334c409e1b88daf821d135"),
                     "HttpMessageSigningSampleHMAC",
                     SignatureAlgorithm.CreateForVerification("yumACY64r%hm"),
+                    TimeSpan.FromMinutes(3),
                     new Claim(SignedHttpRequestClaimTypes.Role, "user.read")));
 
         return services.BuildServiceProvider();
@@ -51,6 +52,7 @@ See [storing clients and their secrets](Storing-known-clients) for more informat
 | ```KeyId``` | An opaque string that is used by the server to identify the known client. | ```new KeyId("e0e8dcd638334c409e1b88daf821d135")```
 | ```Name``` | A descriptive name of the client. | ```"My client application"```
 | ```SignatureAlgorithm``` | The signature algorithm that is used by the client to sign requests. See [Supported algorithms](Supported-algorithms). | ```new HMACSignatureAlgorithm("s3cr3t", HashAlgorithmName.SHA256)```
+| ```NonceLifetime``` | The time span during which a nonce value is considered to be blocked. | ```TimeSpan.FromMinutes(5)```
 | ```Claims``` | A list with additional claims that will be added to the _ClaimsPrincipal_, upon successful signature verification | ```new[] {new Claim("target-audience", "customers"), new Claim("role", "documents.read")}```
 
 The following example registers the authentication middleware in the OWIN pipeline, and adds some callbacks for logging:
