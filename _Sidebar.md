@@ -1,3 +1,4 @@
+##### General
   * [Home](Home)
   * [Signing requests](Signing-requests)
   * [Verifying signatures](Verifying-signatures-basics)
@@ -5,6 +6,6 @@
     * [OWIN](Verifying-signatures-in-an-OWIN-application)
   * [Cryptographic algorithms](Supported-algorithms)
 
-  * Additional information
-    * [Storing clients](Storing-known-clients)
-    * [Load-balanced environments](Load-balanced-environments)
+##### Additional information
+  * [Storing clients](Storing-known-clients)
+  * [Load-balanced environments](Load-balanced-environments)
