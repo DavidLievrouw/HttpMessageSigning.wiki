@@ -29,6 +29,9 @@ This page describes the configuration required to [verify signatures in an OWIN 
 #### [Storing known clients](Storing-known-clients)
 This page describes scenarios for [storing clients and their secrets](Storing-known-clients).
 
+#### [Load-balanced environments](Load-balanced-environments)
+This page describes scenarios for [configurations for load-balanced environments](Load-balanced-environments).
+
 # Help wanted
 
 Want to [contribute](https://github.com/firstcontributions/first-contributions)? We need help in the following domains.
