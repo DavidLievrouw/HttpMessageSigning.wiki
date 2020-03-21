@@ -89,10 +89,14 @@ public void ConfigureServices(IServiceCollection services) {
         .AddHttpMessageSignatureVerification()
         .AddMongoDbClientStore(provider => new MongoDbSettings {
             ConnectionString = "mongodb://localhost:27017/HttpMessageSigningDb",
-            CollectionName = "known_clients"
+            CollectionName = "known_clients",
+            ClientCacheEntryExpiration = TimeSpan.FromMinutes(3)
         });
 }
 ```
+
+The `ClientCacheEntryExpiration` property specifies the amount of time that `Client`s are cached in memory. During that time, the Mongo collection is not queried when verifying signatures.
+You can disable in-memory caching by setting this property to `TimeSpan.Zero`.
 
 There are a number of convenience overloads to the _AddMongoDbClientStore_ method. Use the one that suits your needs.
 
