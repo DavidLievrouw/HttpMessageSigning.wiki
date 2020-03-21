@@ -1,6 +1,6 @@
 This page describes scenarios for [configurations for load-balanced environments](Load-balanced-environments).
 
-## Considerations
+## Scenario
 
 When configuring signature verification in multi-instance environments, you need to share the state about registered _Clients_ and used _Nonce_ values.
 By default, this data is stored in-memory. There is an `InMemoryClientStore` and an `InMemoryNonceStore`.
@@ -9,8 +9,8 @@ When working with multiple distributed instances, this data cannot be stored in 
 
 You have a couple of options:
 - You can implement the `IClientStore` and `INonceStore` yourself. 
-  - We appreciate any [contributions](https://github.com/firstcontributions/first-contributions): : `SqlClientStore`, `RedisClientStore`, `AzureKeyVaultClientStore`, ...
-- You can use one the alternative that we provide out-of-the-box for [MongoDb](https://www.mongodb.com): `MongoDbClientStore` and `MongoDbNonceStore`.
+  - We appreciate any [contributions](https://github.com/firstcontributions/first-contributions): `SqlClientStore`, `RedisClientStore`, `AzureKeyVaultClientStore`, ...
+- You can use the alternative that we provide out-of-the-box for [MongoDb](https://www.mongodb.com): `MongoDbClientStore` and `MongoDbNonceStore`.
 
 ## Installing the MongoDb package
 
@@ -47,8 +47,6 @@ You can disable in-memory caching by setting this property to `TimeSpan.Zero`.
 
 There are a number of convenience overloads to the _AddMongoDbClientStore_ method. Use the one that suits your needs.
 
-Notice that you need to use the overload of _AddHttpMessageSignatureVerification_ without arguments (specifying an `IClientStore`). In this scenario, you register your `IClientStore` yourself.
-
 ## Configure MongoDbNonceStore
 
 Register it in your IoC container, to use it instead of the default `InMemoryNonceStore`:
@@ -67,8 +65,6 @@ public void ConfigureServices(IServiceCollection services) {
 A [TTL-index](https://docs.mongodb.com/manual/core/index-ttl/) is used to automatically delete expired nonces from the collection.
 
 There are a number of convenience overloads to the _AddMongoDbNonceStore_ method. Use the one that suits your needs.
-
-Notice that you need to use the overload of _AddHttpMessageSignatureVerification_ without arguments (specifying an `INonceStore`). In this scenario, you register your `INonceStore` yourself.
 
 ## Samples
 

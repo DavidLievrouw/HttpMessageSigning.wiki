@@ -144,8 +144,6 @@ public void ConfigureServices(IServiceCollection services) {
 }
 ```
 
-Notice that you need to use the overload of _AddHttpMessageSignatureVerification_ without arguments (specifying an `IClientStore`). In this scenario, you register your `IClientStore` yourself.
-
 Possible [contributions](https://github.com/firstcontributions/first-contributions): `SqlClientStore`, `RedisClientStore`, `AzureKeyVaultClientStore`, ...
 
 ## Samples
