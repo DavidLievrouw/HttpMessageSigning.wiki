@@ -121,7 +121,7 @@ var signatureAlgorithm = new RSASignatureAlgorithm(HashAlgorithmName.SHA256, pub
 ```
 
 ## Supported hash algorithms
-A signature algorithm also specifies the hash algorithm used to hash the signature string. Currently, the following algorithms are supported:
+A signature algorithm also specifies the hash algorithm used to compute a hash value of the signature. Currently, the following algorithms are supported:
 - `MD5`
 - `SHA1`
 - `SHA256`
