@@ -120,6 +120,14 @@ var privateKeyParams = cert.GetRSAPrivateKey().ExportParameters(true);
 var signatureAlgorithm = new RSASignatureAlgorithm(HashAlgorithmName.SHA256, publicKeyParams, privateKeyParams);
 ```
 
+## Supported hash algorithms
+A signature algorithm also specifies the hash algorithm used to hash the signature string. Currently, the following algorithms are supported:
+- `MD5`
+- `SHA1`
+- `SHA256`
+- `SHA384`
+- `SHA512`
+
 ## Future
 This enables another use-case: When the client sends its public key with the request, the sever doesn't have to know the client beforehand. The server can just verify the signature using the key that the client sent.
 This way, clients can register themselves with the server, without the server needing to know the clients beforehand. 
