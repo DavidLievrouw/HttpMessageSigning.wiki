@@ -50,16 +50,16 @@ public static void ConfigureServices(IServiceCollection services) {
 The _KeyId_ is an opaque string that is used by the server to identify the known client. It should be unique for every client application.
 The _SigningSettings_ provide the ability to configure the way that messages are signed.
 
-| Property | Required | Description | Default value | Example value | 
-| ------ | ------ | ------ | ------ | ------ |
-| ```SignatureAlgorithm``` | yes | The signature algorithm that is used to perform the signing. See [Supported algorithms](Supported-algorithms). | [none] | ```new HMACSignatureAlgorithm("s3cr3t", HashAlgorithmName.SHA256)```
-| ```Expires``` | no | The timespan after which the signature is considered expired by the server. | ```TimeSpan.FromMinutes(5)``` | ```TimeSpan.FromMinutes(5)```
-| ```EnableNonce``` | no | A value indicating whether a ´Nonce´ value will be added to the request. | ```true``` | ```true```
-| ```AuthorizationScheme``` | no | The name of the authorization scheme to set as _scheme_ of the _Authorization_ header | ```Signature``` | ```Signature```
-| ```DigestHashAlgorithm``` | no | The hash algorithm that is used to calculate the digest header value. See [Digest header](#digest-header). | [digest disabled] | ```HashAlgorithmName.SHA384```
-| ```Headers``` | no | The additional headers that should also be included in the signature calculation. | ```Array.Empty<HeaderName>()``` | ```new []{(HeaderName)"dalion-app-id" }```
-| ```Events``` | no | Adds the ability to configure callbacks when requests are signed. | [none] | ``` (message, settings) => {settings.Expires = TimeSpan.FromHours(3); return Task.CompletedTask;} ```
-
+| Property | Required | Description | Default value |
+| ------ | ------ | ------ | ------ |
+| ```SignatureAlgorithm``` | yes | The signature algorithm that is used to perform the signing. See [Supported algorithms](Supported-algorithms). | [none]
+| ```UseDeprecatedAlgorithmParameter``` | no | A value indicating whether the 'algorithm' parameter should report deprecated algorithm names, instead of 'hs2019', for backwards compatibility. | ```false```
+| ```Expires``` | no | The timespan after which the signature is considered expired by the server. | ```TimeSpan.FromMinutes(5)```
+| ```EnableNonce``` | no | A value indicating whether a ´Nonce´ value will be added to the request. | ```true```
+| ```AuthorizationScheme``` | no | The name of the authorization scheme to set as _scheme_ of the _Authorization_ header | ```Signature```
+| ```DigestHashAlgorithm``` | no | The hash algorithm that is used to calculate the digest header value. See [Digest header](#digest-header). | [digest disabled]
+| ```Headers``` | no | The additional headers that should also be included in the signature calculation. | ```Array.Empty<HeaderName>()```
+| ```Events``` | no | Adds the ability to configure callbacks when requests are signed. | [none]
 
 Multiple overloads of _AddHttpMessageSigning_ are available. Use the one that suits you best.
 
