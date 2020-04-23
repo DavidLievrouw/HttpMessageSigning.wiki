@@ -5,7 +5,7 @@ The receiving party (the server) needs to verify the signature of the received r
 
 An example value:
 ```
-Authorization="Signature keyId=\"e0e8dcd638334c409e1b88daf821d135\",algorithm=\"hmac-sha256\",created=1584806516,expires=1584806576,headers=\"(request-target) dalion-app-id date digest\",nonce=\"38brRy8BLUajMbUqWumXPg\",signature=\"DUKQVjiirGMMaMOy9qIwKMro46R3BlLsvUQkw1/8sKQ=\""
+Authorization="Signature keyId=\"e0e8dcd638334c409e1b88daf821d135\",algorithm=\"hs2019\",created=1584806516,expires=1584806576,headers=\"(request-target) dalion-app-id date digest\",nonce=\"38brRy8BLUajMbUqWumXPg\",signature=\"DUKQVjiirGMMaMOy9qIwKMro46R3BlLsvUQkw1/8sKQ=\""
 ```
 
 ## Verification
