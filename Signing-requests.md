@@ -54,6 +54,7 @@ The _SigningSettings_ provide the ability to configure the way that messages are
 | ------ | ------ | ------ | ------ |
 | ```SignatureAlgorithm``` | yes | The signature algorithm that is used to perform the signing. See [Supported algorithms](Supported-algorithms). | [none]
 | ```UseDeprecatedAlgorithmParameter``` | no | A value indicating whether the 'algorithm' parameter should report deprecated algorithm names, instead of 'hs2019', for backwards compatibility. | ```false```
+| ```AutomaticallyAddRecommendedHeaders``` | no | A value indicating whether to automatically make the headers, that are recommended by the spec, a part of the canonical signing string. When this is set to ```false```, you need to specify at least one header. | ```true```
 | ```Expires``` | no | The timespan after which the signature is considered expired by the server. | ```TimeSpan.FromMinutes(5)```
 | ```EnableNonce``` | no | A value indicating whether a ´Nonce´ value will be added to the request. | ```true```
 | ```AuthorizationScheme``` | no | The name of the authorization scheme to set as _scheme_ of the _Authorization_ header | ```Signature```
