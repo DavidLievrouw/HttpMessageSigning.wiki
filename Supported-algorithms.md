@@ -59,7 +59,7 @@ var signatureAlgorithm = new HMACSignatureAlgorithm("yumACY64r%hm", HashAlgorith
 ```
 
 ## Asymmetric key
-If you do not want to share your private symmetric key between client and server, you can use the [RSA](https://en.wikipedia.org/wiki/RSA_(cryptosystem)) asymmetric cryptographic algorithm. Most usages use an X.509 certificate.
+If you do not want to share your private symmetric key between client and server, you can use the [RSA](https://en.wikipedia.org/wiki/RSA_(cryptosystem)) or [ECDsa](https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm) asymmetric cryptographic algorithm. The code samples use the `RSA` option, but the usage of `ECDsa` is similar.
 
 The advantage of this approach is that the server only needs to know the public key of the client. The client is the only party that knows about the private key, so that's inherently more secure.
 
@@ -85,9 +85,17 @@ You can also just "new up" a SignatureAlgorithm, if you prefer:
 
 ```cs
 var cert = new X509Certificate2(File.ReadAllBytes("./dalion.local.pfx"), "CertP@ss123", X509KeyStorageFlags.Exportable);
-var publicKeyParams = cert.GetRSAPublicKey().ExportParameters(false);
-var privateKeyParams = cert.GetRSAPrivateKey().ExportParameters(true);
-var signatureAlgorithm = new RSASignatureAlgorithm(HashAlgorithmName.SHA256, publicKeyParams, privateKeyParams);
+var signatureAlgorithmForSigning = new RSASignatureAlgorithm(HashAlgorithmName.SHA256, (RSACryptoServiceProvider)cert.PrivateKey);
+```
+
+Or something like...
+
+```cs
+var pem = ...;
+var ecdsa = ECDsa.Create();
+var derArray = Convert.FromBase64String(pem);
+ecdsa.ImportPkcs8PrivateKey(derArray, out _);
+var signatureAlgorithmForSigning = new ECDsaSignatureAlgorithm(HashAlgorithmName.SHA256, ecdsa);
 ```
 
 ### For verification
@@ -109,15 +117,23 @@ public static void ConfigureServices(IServiceCollection services) {
 }
 ```
 
-Several overloads of the _CreateForVerification_ method are available. Use the one that suits you best.
+Several overloads of the _CreateForVerification_ method are available, similar to _CreateForSigning_. Use the one that suits you best.
 
 You can also just "new up" a SignatureAlgorithm, if you prefer:
 
 ```cs
 var cert = new X509Certificate2(File.ReadAllBytes("./dalion.local.pfx"), "CertP@ss123", X509KeyStorageFlags.Exportable);
-var publicKeyParams = cert.GetRSAPublicKey().ExportParameters(false);
-var privateKeyParams = cert.GetRSAPrivateKey().ExportParameters(true);
-var signatureAlgorithm = new RSASignatureAlgorithm(HashAlgorithmName.SHA256, publicKeyParams, privateKeyParams);
+var signatureAlgorithmForVerification = new RSASignatureAlgorithm(HashAlgorithmName.SHA256, (RSACryptoServiceProvider)cert.PublicKey.Key);
+```
+
+Or something like...
+
+```cs
+var pem = ...;
+var ecdsa = ECDsa.Create();
+var derArray = Convert.FromBase64String(pem);
+ecdsa.ImportSubjectPublicKeyInfo(derArray, out _);
+var signatureAlgorithmForVerification = new ECDsaSignatureAlgorithm(HashAlgorithmName.SHA256, ecdsa);
 ```
 
 ## Supported hash algorithms
@@ -129,7 +145,5 @@ A signature algorithm also specifies the hash algorithm used to compute a hash v
 - `SHA512`
 
 ## Future
-This enables another use-case: When the client sends its public key with the request, the sever doesn't have to know the client beforehand. The server can just verify the signature using the key that the client sent.
+A possible feature for the future: When the client sends its public key with the request, the sever doesn't have to know the client beforehand. The server can just verify the signature using the key that the client sent.
 This way, clients can register themselves with the server, without the server needing to know the clients beforehand. 
-
-We would appreciate [contributions](https://github.com/firstcontributions/first-contributions) in this space.
