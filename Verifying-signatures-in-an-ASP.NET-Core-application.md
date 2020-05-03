@@ -103,7 +103,7 @@ public void ConfigureServices(IServiceCollection services) {
                 new Claim(SignedHttpRequestClaimTypes.Role, "users.read")));
             return clientStore;
         })
-		// Add registrations for authentication middleware
+	// Add registrations for authentication middleware
         .AddAuthentication(SignedHttpRequestDefaults.AuthenticationScheme)
         .AddSignedRequests(options => {
             options.Realm = "Sample web application";
