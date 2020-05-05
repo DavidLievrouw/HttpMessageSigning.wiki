@@ -27,7 +27,7 @@ public static void ConfigureServices(IServiceCollection services) {
 	    ...
         .AddHttpMessageSignatureVerification(provider => {
             var clientStore = new InMemoryClientStore(
-			    new Client(
+                new Client(
                     new KeyId("4d8f14b6c4184dc1b677c88a2b60bfd2"),
                     "HttpMessageSigningSampleRSA",
                     SignatureAlgorithm.CreateForVerification(cert),
@@ -58,6 +58,8 @@ public class ClientCreator {
             keyId,
             name,
             SignatureAlgorithm.CreateForVerification(secret, HashAlgorithmName.SHA512),
+            TimeSpan.FromMinutes(5),
+            TimeSpan.FromSeconds(30),
             new Claim(SignedHttpRequestClaimTypes.Role, "user.read"));
 
         return _clientStore.Register(newClient);
