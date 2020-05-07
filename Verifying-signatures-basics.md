@@ -50,7 +50,7 @@ You can wire up a logging framework of your choice in the consuming application.
 A client has the option to specify a `Nonce` value.
 
 ```
-nonce: 38brRy8BLUajMbUqWumXPg
+nonce="38brRy8BLUajMbUqWumXPg"
 ```
 
 This value is used by the server to prevent [replay attacks](https://en.wikipedia.org/wiki/Replay_attack). The server will accept a `nonce` value only once. When it is received again, the server will reject the signature.
