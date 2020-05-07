@@ -5,7 +5,7 @@ The receiving party (the server) needs to verify the signature of the received r
 
 An example value:
 ```
-Authorization="Signature keyId=\"e0e8dcd638334c409e1b88daf821d135\",algorithm=\"hs2019\",created=1584806516,expires=1584806576,headers=\"(request-target) dalion-app-id date digest\",nonce=\"38brRy8BLUajMbUqWumXPg\",signature=\"DUKQVjiirGMMaMOy9qIwKMro46R3BlLsvUQkw1/8sKQ=\""
+Authorization: Signature keyId="e0e8dcd638334c409e1b88daf821d135",algorithm="hs2019",created=1584806516,expires=1584806576,headers="(request-target) dalion-app-id date digest",nonce="38brRy8BLUajMbUqWumXPg",signature="DUKQVjiirGMMaMOy9qIwKMro46R3BlLsvUQkw1/8sKQ="
 ```
 
 ## Verification
@@ -30,7 +30,7 @@ We created authentication middleware for [ASP.NET Core](Verifying-signatures-in-
 This library has the ability to verify that the request body has not been tampered with. It uses a _Digest_ header for this. 
 
 ```
-Digest="SHA-256=RA1E8y/pYWwNhV2Emk+DxFNr9m9P4N/SlMsEOBfgsGc="
+Digest: SHA-256=RA1E8y/pYWwNhV2Emk+DxFNr9m9P4N/SlMsEOBfgsGc=
 ```
 
 When the client sends a _Digest_ header with the request, and it is part of the verified _Headers_ (according to the _Authorization_ header value), this value will also be verified.
@@ -50,7 +50,7 @@ You can wire up a logging framework of your choice in the consuming application.
 A client has the option to specify a `Nonce` value.
 
 ```
-nonce="38brRy8BLUajMbUqWumXPg"
+nonce: 38brRy8BLUajMbUqWumXPg
 ```
 
 This value is used by the server to prevent [replay attacks](https://en.wikipedia.org/wiki/Replay_attack). The server will accept a `nonce` value only once. When it is received again, the server will reject the signature.
