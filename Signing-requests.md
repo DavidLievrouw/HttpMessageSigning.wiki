@@ -139,7 +139,7 @@ Since version 3.0.0, a delegating handler is included in the _Signing_ package: 
 This library has the ability to verify that the request body has not been tampered with. It uses a _Digest_ header for this. This _Digest_ header is added to the request and is then taken into account when calculating the request signature.
 
 ```
-Digest="SHA-256=RA1E8y/pYWwNhV2Emk+DxFNr9m9P4N/SlMsEOBfgsGc="
+Digest: SHA-256=RA1E8y/pYWwNhV2Emk+DxFNr9m9P4N/SlMsEOBfgsGc=
 ```
 
 The _SigningSettings_ contain a _DigestHashAlgorithm_ property. When this is set to ```default```, this feature is disabled.
