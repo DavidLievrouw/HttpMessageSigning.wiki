@@ -6,7 +6,7 @@ When signing a request message, an _Authorization_ header is set in a http reque
 The signing will result in a request header that will look like:
 
 ```
-Authorization="Signature keyId=\"e0e8dcd638334c409e1b88daf821d135\",algorithm=\"hs2019\",created=1584806516,expires=1584806576,headers=\"(request-target) dalion-app-id date digest\",nonce=\"38brRy8BLUajMbUqWumXPg\",signature=\"DUKQVjiirGMMaMOy9qIwKMro46R3BlLsvUQkw1/8sKQ=\""
+Authorization: Signature keyId="e0e8dcd638334c409e1b88daf821d135",algorithm="hs2019",created=1584806516,expires=1584806576,headers="(request-target) dalion-app-id date digest",nonce="38brRy8BLUajMbUqWumXPg",signature="DUKQVjiirGMMaMOy9qIwKMro46R3BlLsvUQkw1/8sKQ="
 ```
 
 Samples are available in the repository source.
@@ -143,7 +143,8 @@ Digest="SHA-256=RA1E8y/pYWwNhV2Emk+DxFNr9m9P4N/SlMsEOBfgsGc="
 ```
 
 The _SigningSettings_ contain a _DigestHashAlgorithm_ property. When this is set to ```default```, this feature is disabled.
-When set to a valid _HashAlgorithmName_ (e.g. ```HashAlgorithmName.SHA256```), the digest header value will be calculated using the specified algorithm. 
+When set to a valid _HashAlgorithmName_ (e.g. ```HashAlgorithmName.SHA256```), the digest header value will be calculated using the specified algorithm, when it is missing.
+When the request to sign already specifies a digest header, the value is not changed or calculated again.
 
 When verifying, the server will perform the same calculation, to verify that the body of the request has not been changed by a third party.
 
