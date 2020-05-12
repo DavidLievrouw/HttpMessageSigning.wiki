@@ -2,11 +2,11 @@ This page describes the [supported cryptographic algorithms](Supported-algorithm
 
 ## Basics
 
-There are multiple possibilities to configure the signing algorithm to use. We support both a symmetric key algorithm (HMAC), and an asymmetric key algorithm (RSA). 
+There are multiple possibilities to configure the signing algorithm to use. We support both a symmetric key algorithm ([HMAC](https://en.wikipedia.org/wiki/HMAC)), and two asymmetric key algorithms ([RSA](https://en.wikipedia.org/wiki/RSA_(cryptosystem)) and [ECDsa](https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm)). 
 
 You configure it by:
-  - For signing: Assign a _SignatureAlgorithm_ instance to the _SigningSettings_.
-  - For verification: Assign a _SignatureAlgorithm_ instance to the _Client_ instance.
+  - For signing: Assign a `SignatureAlgorithm` instance to the `SigningSettings`.
+  - For verification: Assign a `SignatureAlgorithm` instance to the `Client` instance.
 
 ## Symmetric key
 We support [HMAC](https://en.wikipedia.org/wiki/HMAC) as symmetric cryptographic algorithm. Client and server share the secret of the client. This is the easiest set-up, but it comes with a greater security risk, because multiple parties know about the secret.
@@ -59,7 +59,7 @@ var signatureAlgorithm = new HMACSignatureAlgorithm("yumACY64r%hm", HashAlgorith
 ```
 
 ## Asymmetric key
-If you do not want to share your private symmetric key between client and server, you can use the [RSA](https://en.wikipedia.org/wiki/RSA_(cryptosystem)) or [ECDsa](https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm) asymmetric cryptographic algorithm. The code samples use the `RSA` option, but the usage of `ECDsa` is similar.
+If you do not want to share your private symmetric key between client and server, you can use the [RSA](https://en.wikipedia.org/wiki/RSA_(cryptosystem)) or [ECDsa](https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm) asymmetric cryptographic algorithms. The code samples use the `RSA` option, but the usage of `ECDsa` is similar.
 
 The advantage of this approach is that the server only needs to know the public key of the client. The client is the only party that knows about the private key, so that's inherently more secure.
 
@@ -144,6 +144,6 @@ A signature algorithm also specifies the hash algorithm used to compute a hash v
 - `SHA384`
 - `SHA512`
 
-## Future
-A possible feature for the future: When the client sends its public key with the request, the sever doesn't have to know the client beforehand. The server can just verify the signature using the key that the client sent.
-This way, clients can register themselves with the server, without the server needing to know the clients beforehand. 
+## Possible extensions
+Features will be added in the future, depending on feedback. For example, Client self-registration by RSA public key exchange or Diffie-Hellman key exchange.
+We suggest sending feedback by creating a github issue.
