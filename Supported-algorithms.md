@@ -61,7 +61,7 @@ var signatureAlgorithm = new HMACSignatureAlgorithm("yumACY64r%hm", HashAlgorith
 ## Asymmetric key
 If you do not want to share your private symmetric key between client and server, you can use the [RSA](https://en.wikipedia.org/wiki/RSA_(cryptosystem)) or [ECDsa](https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm) asymmetric cryptographic algorithms. The code samples use the `RSA` option, but the usage of `ECDsa` is similar.
 
-The advantage of this approach is that the server only needs to know the public key of the client. The client is the only party that knows about the private key, so that's inherently more secure.
+The advantage of this approach is that the server only needs to know the public key of the client. The client is the only party that knows about the private key, so that should eliminate the shared key attack vector.
 
 ### For signing
 ```cs
