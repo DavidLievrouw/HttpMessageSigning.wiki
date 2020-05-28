@@ -13,8 +13,6 @@ Samples are available in the repository source.
 
 ## Installation
 
-_Dalion.HttpMessageSigning.Signing_ is a `netstandard2.0` package. Install into your .NET Framework or .NET Core project:
-
 ```bash
 dotnet add package Dalion.HttpMessageSigning.Signing
 ```
