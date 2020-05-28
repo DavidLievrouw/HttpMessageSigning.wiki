@@ -2,7 +2,11 @@ This page describes the configuration required to [verify signatures in an OWIN 
 
 ## Installation
 
-_Dalion.HttpMessageSigning.Verification.Owin_ is a `net472` package. Install into your .NET Framework project:
+```bash
+dotnet add package Dalion.HttpMessageSigning.Verification.Owin
+```
+
+or
 
 ```ps
 PM> Install-Package Dalion.HttpMessageSigning.Verification.Owin
