@@ -71,7 +71,7 @@ Obviously, we do not recommend storing sensitive keys and secrets in your source
 
 ## Configure MongoDbClientStore
 
-The `MongoDbClientStore` is included in the _Dalion.HttpMessageSigning.Verification.MongoDb_ package. That's a `netstandard2.0` package. Install into your .NET Core or .NET Framework project:
+The `MongoDbClientStore` is included in the _Dalion.HttpMessageSigning.Verification.MongoDb_ package. Install into your .NET Core or .NET Framework project:
 
 ```bash
 dotnet add package Dalion.HttpMessageSigning.Verification.MongoDb
