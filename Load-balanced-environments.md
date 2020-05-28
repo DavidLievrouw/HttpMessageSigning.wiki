@@ -14,7 +14,7 @@ You have a couple of options:
 
 ## Installing the MongoDb package
 
-The `MongoDbClientStore` and `MongoDbNonceStore` are included in the _Dalion.HttpMessageSigning.Verification.MongoDb_ package. That's a `netstandard2.0` package. Install into your .NET Core or .NET Framework project:
+The `MongoDbClientStore` and `MongoDbNonceStore` are included in the _Dalion.HttpMessageSigning.Verification.MongoDb_ package. Install into your .NET Core or .NET Framework project:
 
 ```bash
 dotnet add package Dalion.HttpMessageSigning.Verification.MongoDb
