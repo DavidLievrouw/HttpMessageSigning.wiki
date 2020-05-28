@@ -2,10 +2,14 @@ This page describes the configuration required to [verify signatures in an ASP.N
 
 ## Installation
 
-_Dalion.HttpMessageSigning.Verification.AspNetCore_ is a `netcoreapp3.1` package. Install into your ASP.NET Core project:
-
 ```bash
 dotnet add package Dalion.HttpMessageSigning.Verification.AspNetCore
+```
+
+or
+
+```ps
+PM> Install-Package Dalion.HttpMessageSigning.Verification.AspNetCore
 ```
 
 ## Configuration without authentication middleware
