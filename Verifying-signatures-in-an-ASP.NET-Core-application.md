@@ -73,11 +73,18 @@ public class HttpRequestSignatureParser {
     }
 
     public async Task Verify(HttpRequest request) {
-        var verificationResult = await _requestSignatureVerifier.VerifySignature(request);
+        var options = new SignedRequestAuthenticationOptions {
+            Realm = "Sample application",
+            OnSignatureParsed = (httpRequest, signature) => {
+                _logger.LogDebug("Parsed signature for client with key '{0}'.", signature.KeyId);
+                return Task.CompletedTask;
+            }
+        };
+        var verificationResult = await _requestSignatureVerifier.VerifySignature(request, options);
 
         var httpContext = _httpContextAccessor.HttpContext;
-        if (verificationResult is RequestSignatureVerificationResultFailure failure) {
-            _logger.LogWarning(failure.SignatureVerificationException, "Request signature verification failed. See exception for details.");
+        if (verificationResult is RequestSignatureVerificationResultFailure verificationFailure) {
+            _logger.LogWarning(verificationFailure.Failure.Exception, "Request signature verification failed. See exception for details.");
             httpContext.Response.StatusCode = (int) HttpStatusCode.Unauthorized;
         }
         else if (verificationResult is RequestSignatureVerificationResultSuccess success) {
