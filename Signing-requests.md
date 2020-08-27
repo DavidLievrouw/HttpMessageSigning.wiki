@@ -162,3 +162,6 @@ This also means that retries in client code will need to be re-signed.
 Because the `Nonce` value is taken into account when generating the signature string, a malicious party is unable to change the nonce value in the _Authorization_ header. Signature string verification will fail.
 
 You can enable or disable this behavior by setting the `EnableNonce` property of `SigningSettings`.
+
+## URI encoding
+The value of the `(request-target)` pseudo-header is encoded according to [RFC 2396](https://tools.ietf.org/html/rfc2396).
