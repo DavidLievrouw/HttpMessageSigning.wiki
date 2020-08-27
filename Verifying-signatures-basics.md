@@ -25,6 +25,9 @@ Web applications should return a 401 - Unauthorized response code, including a `
 
 We created authentication middleware for [ASP.NET Core](Verifying-signatures-in-an-ASP.NET-Core-application) and [OWIN](Verifying-signatures-in-an-OWIN-application).
 
+## URI encoding
+The value of the `(request-target)` pseudo-header is encoded according to [RFC 2396](https://tools.ietf.org/html/rfc2396). The signing party, that constructs the signature string, also has to adhere to this specification.
+
 ## Digest header
 
 This library has the ability to verify that the request body has not been tampered with. It uses a _Digest_ header for this. 
