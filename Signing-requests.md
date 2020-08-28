@@ -164,4 +164,4 @@ Because the `Nonce` value is taken into account when generating the signature st
 You can enable or disable this behavior by setting the `EnableNonce` property of `SigningSettings`.
 
 ## URI encoding
-The value of the `(request-target)` pseudo-header is encoded according to [RFC 2396](https://tools.ietf.org/html/rfc2396).
+The value of the `(request-target)` pseudo-header is encoded according to [RFC 3986](https://tools.ietf.org/html/rfc3986).
