@@ -26,9 +26,15 @@ Web applications should return a 401 - Unauthorized response code, including a `
 We created authentication middleware for [ASP.NET Core](Verifying-signatures-in-an-ASP.NET-Core-application) and [OWIN](Verifying-signatures-in-an-OWIN-application).
 
 ## URI escaping
-The value of the `(request-target)` pseudo-header is escaped according to [RFC 3986](https://tools.ietf.org/html/rfc3986). The signing party, that constructs the signature string, also has to adhere to this specification.
+By default, when creating the signature string to verify, the value of the `(request-target)` pseudo-header is escaped according to [RFC 3986](https://tools.ietf.org/html/rfc3986). You can configure this behavior, as it is an option of the `Client` class.
 
-If you use another signing solution (other than [ours](https://www.nuget.org/packages/Dalion.HttpMessageSigning.Signing/), you need to ensure that you escape the `(request-target)` value according to [RFC 3986](https://tools.ietf.org/html/rfc3986).
+There are several escaping methods available:
+- `RFC3986`: The default option. The `(request-target)` will be escaped according to [RFC 3986](https://tools.ietf.org/html/rfc3986). 
+- `RFC2396`: [RFC 2396](https://www.ietf.org/rfc/rfc2396.txt), obsoleted by [RFC 3986](https://tools.ietf.org/html/rfc3986).
+- `Unescaped`: Any escaping of the value of the `(request-target)` pseudo-header will be removed.
+- `OriginalString`: This library will not perform any escaping for you, you take matters into your own hands.
+
+Using `OriginalString` can be useful when verifying signatures for 3rd party signers, that apply a specific form of escaping that is not covered by any of the other available options.
 
 ## Digest header
 
