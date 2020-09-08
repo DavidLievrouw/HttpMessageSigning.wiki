@@ -35,7 +35,7 @@ public static class IocStartup {
                     SignatureAlgorithm.CreateForVerification("yumACY64r%hm"),
                     TimeSpan.FromMinutes(3),
                     TimeSpan.FromSeconds(30),
-                    RequestTargetEscaping = RequestTargetEscaping.RFC3986,
+                    RequestTargetEscaping.RFC3986,
                     new Claim(SignedHttpRequestClaimTypes.Role, "user.read")));
 
         return services.BuildServiceProvider();
