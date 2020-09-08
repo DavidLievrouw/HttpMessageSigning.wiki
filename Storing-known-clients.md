@@ -24,16 +24,18 @@ public static void ConfigureServices(IServiceCollection services) {
     var cert = new X509Certificate2(File.ReadAllBytes("./dalion.local.pfx"), "CertP@ss123", X509KeyStorageFlags.Exportable);
     
     services
-	    ...
-        .AddHttpMessageSignatureVerification(provider => {
-            var clientStore = new InMemoryClientStore(
+        ...
+        .AddHttpMessageSignatureVerification(provider =>
+            new InMemoryClientStore(
                 new Client(
                     new KeyId("4d8f14b6c4184dc1b677c88a2b60bfd2"),
                     "HttpMessageSigningSampleRSA",
                     SignatureAlgorithm.CreateForVerification(cert),
-                    ...));
-            return clientStore;
-        });
+                    ...
+                )
+            )
+        )
+        ...
 }
 ```
 
