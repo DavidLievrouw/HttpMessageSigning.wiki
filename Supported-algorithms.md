@@ -38,14 +38,12 @@ var signatureAlgorithm = new HMACSignatureAlgorithm("yumACY64r%hm", HashAlgorith
 public static void ConfigureServices(IServiceCollection services) {
     services
         ...
-        .AddHttpMessageSignatureVerification(provider => {
-            ...
-            clientStore.Register(new Client(
+        .AddHttpMessageSignatureVerification(
+            new Client(
                 new KeyId("e0e8dcd638334c409e1b88daf821d135"),
                 "HttpMessageSigningSampleHMAC",
                 SignatureAlgorithm.CreateForVerification("yumACY64r%hm"),
-                ...);
-            return clientStore;
+                ...)
         });
 }
 ```
@@ -74,7 +72,7 @@ public static void ConfigureServices(IServiceCollection services) {
             new KeyId("4d8f14b6c4184dc1b677c88a2b60bfd2"),
             provider => new SigningSettings {
                 SignatureAlgorithm = SignatureAlgorithm.CreateForSigning(cert),
-				...
+                ...
             });
 }
 ```
@@ -105,14 +103,12 @@ public static void ConfigureServices(IServiceCollection services) {
     
     services
 	    ...
-        .AddHttpMessageSignatureVerification(provider => {
-            var clientStore = new InMemoryClientStore();
-            clientStore.Register(new Client(
+        .AddHttpMessageSignatureVerification(
+            new Client(
                 new KeyId("4d8f14b6c4184dc1b677c88a2b60bfd2"),
                 "HttpMessageSigningSampleRSA",
                 SignatureAlgorithm.CreateForVerification(cert),
-                ...);
-            return clientStore;
+                ...)
         });
 }
 ```
