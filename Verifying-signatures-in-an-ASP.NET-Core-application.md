@@ -20,18 +20,17 @@ Add the following to your DI configuration:
 public static void ConfigureServices(IServiceCollection services) {
     services
         ...
-        .AddHttpMessageSignatureVerification(provider => {
-            var clientStore = new InMemoryClientStore();
-            clientStore.Register(new Client(
+        .AddHttpMessageSignatureVerification(
+            new Client(
                 new KeyId("e0e8dcd638334c409e1b88daf821d135"),
                 "HttpMessageSigningSampleHMAC",
                 SignatureAlgorithm.CreateForVerification("yumACY64r%hm"),
                 TimeSpan.FromMinutes(3),
                 TimeSpan.FromSeconds(30),
                 RequestTargetEscaping.RFC3986,
-                new Claim(SignedHttpRequestClaimTypes.Role, "users.read")));
-            return clientStore;
-        });
+                new Claim(SignedHttpRequestClaimTypes.Role, "users.read")
+            )
+        );
 }
 ```
 
@@ -108,18 +107,17 @@ Add the following to your DI configuration. Notice the additional lines to add r
 public void ConfigureServices(IServiceCollection services) {
     services
         ...
-        .AddHttpMessageSignatureVerification(provider => {
-            var clientStore = new InMemoryClientStore();
-            clientStore.Register(new Client(
+        .AddHttpMessageSignatureVerification(
+            new Client(
                 new KeyId("e0e8dcd638334c409e1b88daf821d135"),
                 "HttpMessageSigningSampleHMAC",
                 SignatureAlgorithm.CreateForVerification("yumACY64r%hm"),
                 TimeSpan.FromMinutes(3),
                 TimeSpan.FromSeconds(30),
                 RequestTargetEscaping.RFC3986,
-                new Claim(SignedHttpRequestClaimTypes.Role, "users.read")));
-            return clientStore;
-        })
+                new Claim(SignedHttpRequestClaimTypes.Role, "users.read")
+            )
+        )
 	// Add registrations for authentication middleware
         .AddAuthentication(SignedHttpRequestDefaults.AuthenticationScheme)
         .AddSignedRequests(options => {
