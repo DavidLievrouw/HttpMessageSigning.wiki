@@ -38,6 +38,7 @@ public static void ConfigureServices(IServiceCollection services) {
                 DigestHashAlgorithm = HashAlgorithmName.SHA256,
                 EnableNonce = true,
                 Expires = TimeSpan.FromMinutes(1),
+                RequestTargetEscaping = RequestTargetEscaping.RFC3986,
                 Headers = new [] {
                     (HeaderName)"Dalion-App-Id"
                 }
@@ -57,6 +58,7 @@ The _SigningSettings_ provide the ability to configure the way that messages are
 | ```EnableNonce``` | no | A value indicating whether a ´Nonce´ value will be added to the request. | ```true```
 | ```AuthorizationScheme``` | no | The name of the authorization scheme to set as _scheme_ of the _Authorization_ header | ```Signature```
 | ```DigestHashAlgorithm``` | no | The hash algorithm that is used to calculate the digest header value. See [Digest header](#digest-header). | [digest disabled]
+| ```RequestTargetEscaping``` | no | The method of escaping the value of the (request-target) pseudo-header. Possible methods are `RFC3986` (default), `RFC2396`, `Unescaped` or `OriginalString`. | ```RequestTargetEscaping.RFC3986```
 | ```Headers``` | no | The additional headers that should also be included in the signature calculation. | ```Array.Empty<HeaderName>()```
 | ```Events``` | no | Adds the ability to configure callbacks when requests are signed. | [none]
 
@@ -164,4 +166,12 @@ Because the `Nonce` value is taken into account when generating the signature st
 You can enable or disable this behavior by setting the `EnableNonce` property of `SigningSettings`.
 
 ## URI escaping
-The value of the `(request-target)` pseudo-header is escaped according to [RFC 3986](https://tools.ietf.org/html/rfc3986). You can escape the request URI yourself, but that's not a requirement. The [signing package](https://www.nuget.org/packages/Dalion.HttpMessageSigning.Signing/) will perform escaping for you.
+By default, when creating the signature string, the value of the `(request-target)` pseudo-header is escaped according to [RFC 3986](https://tools.ietf.org/html/rfc3986). You can escape the request URI yourself before signing, but that's not a requirement. The [signing package](https://www.nuget.org/packages/Dalion.HttpMessageSigning.Signing/) can perform escaping for you.
+
+There are several escaping methods available:
+- `RFC3986`: The default option. The `(request-target)` will be escaped according to [RFC 3986](https://tools.ietf.org/html/rfc3986). 
+- `RFC2396`: [RFC 2396](https://www.ietf.org/rfc/rfc2396.txt), obsoleted by [RFC 3986](https://tools.ietf.org/html/rfc3986).
+- `Unescaped`: Any escaping of the value of the `(request-target)` pseudo-header will be removed.
+- `OriginalString`: This library will not perform any escaping for you, you take matters into your own hands.
+
+Using `OriginalString` can be useful when signing requests for 3rd party verifiers, that require a specific form of escaping that is not covered by any of the other available options.
