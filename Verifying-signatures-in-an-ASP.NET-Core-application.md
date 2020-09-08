@@ -28,6 +28,7 @@ public static void ConfigureServices(IServiceCollection services) {
                 SignatureAlgorithm.CreateForVerification("yumACY64r%hm"),
                 TimeSpan.FromMinutes(3),
                 TimeSpan.FromSeconds(30),
+                RequestTargetEscaping.RFC3986,
                 new Claim(SignedHttpRequestClaimTypes.Role, "users.read")));
             return clientStore;
         });
@@ -51,6 +52,7 @@ See [storing clients and their secrets](Storing-known-clients) for more informat
 | ```SignatureAlgorithm``` | The signature algorithm that is used by the client to sign requests. See [Supported algorithms](Supported-algorithms). | ```new HMACSignatureAlgorithm("s3cr3t", HashAlgorithmName.SHA256)```
 | ```NonceLifetime``` | The time span during which a nonce value is considered to be blocked. | ```TimeSpan.FromMinutes(5)```
 | ```ClockSkew``` | The clock skew tolerance between client and server. | ```TimeSpan.FromMinutes(1)```
+| ```RequestTargetEscaping``` | The method of escaping the value of the (request-target) pseudo-header. Possible methods are `RFC3986` (default), `RFC2396`, `Unescaped` or `OriginalString`. | ```RequestTargetEscaping.RFC3986```
 | ```Claims``` | A list with additional claims that will be added to the _ClaimsPrincipal_, upon successful signature verification | ```new[] {new Claim("target-audience", "customers"), new Claim("role", "documents.read")}```
 
 ## Usage without authentication middleware
@@ -114,6 +116,7 @@ public void ConfigureServices(IServiceCollection services) {
                 SignatureAlgorithm.CreateForVerification("yumACY64r%hm"),
                 TimeSpan.FromMinutes(3),
                 TimeSpan.FromSeconds(30),
+                RequestTargetEscaping.RFC3986,
                 new Claim(SignedHttpRequestClaimTypes.Role, "users.read")));
             return clientStore;
         })
