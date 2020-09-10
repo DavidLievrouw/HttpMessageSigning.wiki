@@ -25,21 +25,17 @@ public static void ConfigureServices(IServiceCollection services) {
     
     services
         ...
-        .AddHttpMessageSignatureVerification(provider =>
-            new InMemoryClientStore(
-                new Client(
-                    new KeyId("4d8f14b6c4184dc1b677c88a2b60bfd2"),
-                    "HttpMessageSigningSampleRSA",
-                    SignatureAlgorithm.CreateForVerification(cert),
-                    ...
-                )
+        .AddHttpMessageSignatureVerification(
+            Client.Create(
+                id: "e0e8dcd638334c409e1b88daf821d135",
+                name: "Sample console app",
+                SignatureAlgorithm.CreateForVerification(cert)
             )
-        )
-        ...
+        );
 }
 ```
 
-There are a number of convenience overloads to the _AddHttpMessageSignatureVerification_ method. Use the one that suits your needs.
+There are a number of convenience overloads to the _AddHttpMessageSignatureVerification_ and `Client.Create` methods. Use the ones that suits your needs best.
 
 In this example, for simplicity, we register the clients inline, during composition.
 As an alternative, you can inject `IClientStore` into a helper service that would perform client registrations. An example:
@@ -57,19 +53,20 @@ public class ClientCreator {
         if (string.IsNullOrEmpty(name)) throw new ArgumentException("Value cannot be null or empty.", nameof(name));
         
         var newClient = new Client(
-            keyId,
-            name,
-            SignatureAlgorithm.CreateForVerification(secret, HashAlgorithmName.SHA512),
-            TimeSpan.FromMinutes(5),
-            TimeSpan.FromSeconds(30),
-            new Claim(SignedHttpRequestClaimTypes.Role, "user.read"));
+            id: keyId,
+            name: name,
+            signatureAlgorithm: SignatureAlgorithm.CreateForVerification(secret, HashAlgorithmName.SHA512),
+            nonceLifetime: TimeSpan.FromMinutes(5),
+            clockSkew: TimeSpan.FromSeconds(30),
+            requestTargetEscaping: RequestTargetEscaping.RFC3986,
+            claims: new Claim(SignedHttpRequestClaimTypes.Role, "user.read"));
 
         return _clientStore.Register(newClient);
     }
 }
 ```
 
-Obviously, we do not recommend storing sensitive keys and secrets in your source code, as the samples do.
+Obviously, we do not recommend storing sensitive keys and secrets in your source code, as some samples do.
 
 ## Configure MongoDbClientStore
 
@@ -116,7 +113,7 @@ public Task Register(Client client) {
 
 You have the option to call this method to add new clients, at application startup, or expose it through an API for dynamic client registration.
 
-Obviously, we do not recommend storing sensitive keys and secrets in your source code, as the samples do.
+Obviously, we do not recommend storing sensitive keys and secrets in your source code, as some samples do.
 
 ## Roll your own
 
