@@ -8,8 +8,7 @@ By default, this data is stored in-memory. There is an `InMemoryClientStore` and
 When working with multiple distributed instances, this data cannot be stored in memory, and needs to be offloaded.
 
 You have a couple of options:
-- You can implement the `IClientStore` and `INonceStore` yourself. 
-  - We appreciate any [contributions](https://github.com/firstcontributions/first-contributions): `SqlClientStore`, `RedisClientStore`, `AzureKeyVaultClientStore`, ...
+- You can implement the `IClientStore` and `INonceStore` yourself.
 - You can use the alternative that we provide out-of-the-box for [MongoDb](https://www.mongodb.com): `MongoDbClientStore` and `MongoDbNonceStore`.
 
 ## Installing the MongoDb package
