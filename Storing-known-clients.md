@@ -145,8 +145,6 @@ public void ConfigureServices(IServiceCollection services) {
 }
 ```
 
-Possible [contributions](https://github.com/firstcontributions/first-contributions): `SqlClientStore`, `RedisClientStore`, `AzureKeyVaultClientStore`, ...
-
 ## Samples
 
 A sample is available in the repository source: [ASP.NET Core web application (.NET Core 3.1)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/AspNetCoreWebApplication)
