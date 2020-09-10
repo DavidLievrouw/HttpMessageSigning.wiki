@@ -25,7 +25,7 @@ public static void ConfigureServices(IServiceCollection services) {
 }
 ```
 
-Several overloads of the _CreateForSigning_ method are available. Use the one that suits you best.
+Several overloads of the `SignatureAlgorithm.CreateForSigning` method are available. Use the one that suits you best.
 
 You can also just "new up" a SignatureAlgorithm, if you prefer:
 
@@ -39,16 +39,16 @@ public static void ConfigureServices(IServiceCollection services) {
     services
         ...
         .AddHttpMessageSignatureVerification(
-            new Client(
-                new KeyId("e0e8dcd638334c409e1b88daf821d135"),
-                "HttpMessageSigningSampleHMAC",
-                SignatureAlgorithm.CreateForVerification("yumACY64r%hm"),
-                ...)
-        });
+            Client.Create(
+                id: "e0e8dcd638334c409e1b88daf821d135",
+                name: "Sample console app",
+                hmacSecret: "yumACY64r%hm"
+            )
+        );
 }
 ```
 
-Several overloads of the _CreateForVerification_ method are available. Use the one that suits you best.
+Several overloads of the `Client.Create` method are available. Use the one that suits your needs best.
 
 You can also just "new up" a SignatureAlgorithm, if you prefer:
 
@@ -77,7 +77,7 @@ public static void ConfigureServices(IServiceCollection services) {
 }
 ```
 
-Several overloads of the _CreateForSigning_ method are available. Use the one that suits you best.
+Several overloads of the `SignatureAlgorithm.CreateForSigning` method are available. Use the one that suits you best.
 
 You can also just "new up" a SignatureAlgorithm, if you prefer:
 
@@ -102,18 +102,18 @@ public static void ConfigureServices(IServiceCollection services) {
     var cert = new X509Certificate2(File.ReadAllBytes("./dalion.local.pfx"), "CertP@ss123", X509KeyStorageFlags.Exportable);
     
     services
-	    ...
+        ...
         .AddHttpMessageSignatureVerification(
-            new Client(
-                new KeyId("4d8f14b6c4184dc1b677c88a2b60bfd2"),
-                "HttpMessageSigningSampleRSA",
-                SignatureAlgorithm.CreateForVerification(cert),
-                ...)
-        });
+            Client.Create(
+                id: "e0e8dcd638334c409e1b88daf821d135",
+                name: "Sample console app",
+                SignatureAlgorithm.CreateForVerification(cert)
+            )
+        );
 }
 ```
 
-Several overloads of the _CreateForVerification_ method are available, similar to _CreateForSigning_. Use the one that suits you best.
+Several overloads of the `Client.Create` method are available. Use the one that suits your needs best.
 
 You can also just "new up" a SignatureAlgorithm, if you prefer:
 
@@ -141,5 +141,5 @@ A signature algorithm also specifies the hash algorithm used to compute a hash v
 - `SHA512`
 
 ## Possible extensions
-Features will be added in the future, depending on feedback. For example, Client self-registration by RSA public key exchange or Diffie-Hellman key exchange.
-We suggest sending feedback by creating a github issue.
+- Client self-registration by RSA public key exchange or Diffie-Hellman key exchange.
+- ...
