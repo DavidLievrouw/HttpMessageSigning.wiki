@@ -29,14 +29,18 @@ public static class IocStartup {
                     .AddConsole();
             })
             .AddHttpMessageSignatureVerification(
-                new Client(
-                    new KeyId("e0e8dcd638334c409e1b88daf821d135"),
-                    "HttpMessageSigningSampleHMAC",
-                    SignatureAlgorithm.CreateForVerification("yumACY64r%hm"),
-                    TimeSpan.FromMinutes(3),
-                    TimeSpan.FromSeconds(30),
-                    RequestTargetEscaping.RFC3986,
-                    new Claim(SignedHttpRequestClaimTypes.Role, "user.read")));
+                Client.Create(
+                    id: "e0e8dcd638334c409e1b88daf821d135",
+                    name: "Sample console app",
+                    hmacSecret: "yumACY64r%hm",
+                    hashAlgorithm: HashAlgorithmName.SHA256,
+                    options => {
+                        options.Claims = new[] {
+                            new Claim(SignedHttpRequestClaimTypes.Role, "users.read")
+                        };
+                    }
+                )
+            );
 
         return services.BuildServiceProvider();
     }
@@ -58,10 +62,18 @@ See [storing clients and their secrets](Storing-known-clients) for more informat
 | ```KeyId``` | An opaque string that is used by the server to identify the known client. | ```new KeyId("e0e8dcd638334c409e1b88daf821d135")```
 | ```Name``` | A descriptive name of the client. | ```"My client application"```
 | ```SignatureAlgorithm``` | The signature algorithm that is used by the client to sign requests. See [Supported algorithms](Supported-algorithms). | ```new HMACSignatureAlgorithm("s3cr3t", HashAlgorithmName.SHA256)```
+| ```Options``` | Additional options of the client. | ```ClientOptions.Default```
+
+The additional `ClientOptions`:
+
+| Property | Description | Example value |
+| ------ | ------ | ------ |
 | ```NonceLifetime``` | The time span during which a nonce value is considered to be blocked. | ```TimeSpan.FromMinutes(5)```
 | ```ClockSkew``` | The clock skew tolerance between client and server. | ```TimeSpan.FromMinutes(1)```
 | ```RequestTargetEscaping``` | The method of escaping the value of the (request-target) pseudo-header. Possible methods are `RFC3986` (default), `RFC2396`, `Unescaped` or `OriginalString`. | ```RequestTargetEscaping.RFC3986```
 | ```Claims``` | A list with additional claims that will be added to the _ClaimsPrincipal_, upon successful signature verification | ```new[] {new Claim("target-audience", "customers"), new Claim("role", "documents.read")}```
+
+There are several convenience overloads of the `Client.Create` factory method. Use the one that suits your needs best.
 
 The following example registers the authentication middleware in the OWIN pipeline, and adds some callbacks for logging:
 
