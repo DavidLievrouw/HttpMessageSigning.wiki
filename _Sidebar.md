@@ -9,3 +9,4 @@
 ##### Additional information
   * [Storing clients](Storing-known-clients)
   * [Load-balanced environments](Load-balanced-environments)
+  * [Extensibility](Extensibility)
