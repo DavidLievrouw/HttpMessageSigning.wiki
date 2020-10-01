@@ -13,5 +13,86 @@ Want to [contribute](https://github.com/firstcontributions/first-contributions)?
 # Extensibility: Additional target stacks for verification
 Currently, we have support for [ASP.NET Core](Verifying-signatures-in-an-ASP.NET-Core-application) and [Owin](Verifying-signatures-in-an-OWIN-application) applications.
 
+To create a custom verification stack, we recommend that you wrap the `IRequestSignatureVerificationOrchestrator` interface in your service:
+```cs
+    /// <summary>
+    ///     Represents a service that orchestrates tasks for verifying a request signature.
+    /// </summary>
+    public interface IRequestSignatureVerificationOrchestrator : IDisposable {
+        /// <summary>
+        ///     Verify the signature of the specified request.
+        /// </summary>
+        /// <param name="request">The request and its signature to verify.</param>
+        /// <returns>The result of the verification, success or failure.</returns>
+        Task<RequestSignatureVerificationResult> VerifySignature(HttpRequestForVerification request);
+    }
+```
+
+Parse your input to an instance of `HttpRequestForVerification`, and pass it to the `IRequestSignatureVerificationOrchestrator`. It will return a generic verification result. That will contain the validated principal upon success, or information about the verification failure.
+
+As an example, see the [ASP.NET Core wrapper](https://github.com/DavidLievrouw/HttpMessageSigning/blob/master/src/HttpMessageSigning.Verification.AspNetCore/RequestSignatureVerifier.cs).
+
 # Extensibility: Additional target stacks for storing clients and nonces
 Currently, we support [in-memory](Storing-known-clients) and [MongoDb](Storing-known-clients) storage.
+
+## Clients
+Implement the `IClientStore` interfaces:
+```cs
+    /// <summary>
+    /// Represents a store that the server can query to obtain client-specific settings for request signature verification.
+    /// </summary>
+    public interface IClientStore : IDisposable {
+        /// <summary>
+        /// Registers a <see cref="Client"/>, and its settings to perform <see cref="Signature"/> verification.
+        /// </summary>
+        /// <param name="client">The entry that represents a known client.</param>
+        Task Register(Client client);
+        
+        /// <summary>
+        /// Gets the registered <see cref="Client"/> that corresponds to the specified identifier.
+        /// </summary>
+        /// <param name="clientId">The identifier of the registered client to get.</param>
+        /// <returns>The registered client that corresponds to the specified identifier.</returns>
+        Task<Client> Get(KeyId clientId);
+    }
+```
+
+And register it as an `IClientStore` in your IoC container, e.g.
+```cs
+    public static IServiceCollection AddRedisClientStore(this IServiceCollection services) {
+        return services
+            .AddSingleton<IClientStore, RedisClientStore>();
+    }
+```
+
+## Nonces
+Implement the `INonceStore` interface:
+```cs
+    /// <summary>
+    /// Represents a store that the server can use to check nonce validity, avoiding replay attacks.
+    /// </summary>
+    public interface INonceStore : IDisposable {
+        /// <summary>
+        /// Registers usage of the specified <see cref="Nonce"/> value.
+        /// </summary>
+        /// <param name="nonce">The <see cref="Nonce"/> that is received from a client.</param>
+        Task Register(Nonce nonce);
+        
+        /// <summary>
+        /// Gets the <see cref="Nonce"/> value with a matching string, that was previously sent by the <see cref="Client"/>, identified by the specified <see cref="KeyId"/>. 
+        /// </summary>
+        /// <param name="clientId">The identifier of the client to get the value for.</param>
+        /// <param name="nonceValue">The nonce string value that was sent.</param>
+        /// <returns></returns>
+        Task<Nonce> Get(KeyId clientId, string nonceValue);
+    }
+```
+
+And register it as an `INonceStore` in your IoC container, e.g.
+```cs
+    public static IServiceCollection AddRedisNonceStore(this IServiceCollection services) {
+        return services
+            .AddSingleton<INonceStore, RedisNonceStore>();
+    }
+```
+
