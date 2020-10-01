@@ -32,6 +32,9 @@ This page describes scenarios for [storing clients and their secrets](Storing-kn
 #### [Load-balanced environments](Load-balanced-environments)
 This page describes scenarios for [configurations for load-balanced environments](Load-balanced-environments).
 
+#### [Extensibility](Extensibility)
+This page describes the [extensibility points](Extensibility).
+
 # Help wanted
 
 Want to [contribute](https://github.com/firstcontributions/first-contributions)? We need help in the following domains.
