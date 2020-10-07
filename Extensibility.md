@@ -13,7 +13,21 @@ Want to [contribute](https://github.com/firstcontributions/first-contributions)?
 # Extensibility: Additional target stacks for verification
 Currently, we have support for [ASP.NET Core](Verifying-signatures-in-an-ASP.NET-Core-application) and [Owin](Verifying-signatures-in-an-OWIN-application) applications.
 
-To create a custom verification stack, we recommend that you wrap the `IRequestSignatureVerificationOrchestrator` interface in your service:
+## To create a custom verification stack
+
+Add a reference to the `Verification` NuGet package in your project:
+
+```bash
+dotnet add package Dalion.HttpMessageSigning.Verification
+```
+
+or
+
+```ps
+PM> Install-Package Dalion.HttpMessageSigning.Verification
+```
+
+We recommend that you wrap the `IRequestSignatureVerificationOrchestrator` interface in your service:
 ```cs
     /// <summary>
     ///     Represents a service that orchestrates tasks for verifying a request signature.
@@ -36,6 +50,19 @@ As an example, see the [ASP.NET Core wrapper](https://github.com/DavidLievrouw/H
 Currently, we support [in-memory](Storing-known-clients) and [MongoDb](Storing-known-clients) storage.
 
 ## Clients
+
+Add a reference to the `Verification` NuGet package in your project:
+
+```bash
+dotnet add package Dalion.HttpMessageSigning.Verification
+```
+
+or
+
+```ps
+PM> Install-Package Dalion.HttpMessageSigning.Verification
+```
+
 Implement the `IClientStore` interfaces:
 ```cs
     /// <summary>
@@ -66,6 +93,19 @@ And register it as an `IClientStore` in your IoC container, e.g.
 ```
 
 ## Nonces
+
+Add a reference to the `Verification` NuGet package in your project:
+
+```bash
+dotnet add package Dalion.HttpMessageSigning.Verification
+```
+
+or
+
+```ps
+PM> Install-Package Dalion.HttpMessageSigning.Verification
+```
+
 Implement the `INonceStore` interface:
 ```cs
     /// <summary>
