@@ -36,13 +36,18 @@ public void ConfigureServices(IServiceCollection services) {
         .AddMongoDbClientStore(provider => new MongoDbClientStoreSettings {
             ConnectionString = "mongodb://localhost:27017/HttpMessageSigningDb",
             CollectionName = "known_clients",
-            ClientCacheEntryExpiration = TimeSpan.FromMinutes(3)
+            ClientCacheEntryExpiration = TimeSpan.FromMinutes(3),
+            SharedSecretEncryptionKey = "The_Big_S3cr37"
         });
 }
 ```
 
 The `ClientCacheEntryExpiration` property specifies the amount of time that `Client`s are cached in memory. During that time, the Mongo collection is not queried when verifying signatures.
 You can disable in-memory caching by setting this property to `TimeSpan.Zero`.
+
+The `SharedSecretEncryptionKey` property specifies the symmetric key to use when encrypting the HMAC key for storage in MongoDB.
+To disable HMAC key encryption, omit this setter, or specify `SharedSecretEncryptionKey.Empty`.
+This setting has no effect on storing Clients using `RSA` or `ECDsa` signature algorithms.
 
 There are a number of convenience overloads to the _AddMongoDbClientStore_ method. Use the one that suits your needs.
 
