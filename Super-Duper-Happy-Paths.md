@@ -1,4 +1,6 @@
-This page describes the [super-duper-happy-paths](Super-duper-happy-paths).
+This page describes the [Super-Duper-Happy-Paths](Super-duper-happy-paths).
+
+<sub>(Credits to [NancyFx](https://dotnetfoundation.org/projects/nancy) for coining the term)</sub>
 
 ## Signing
 
