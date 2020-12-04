@@ -104,9 +104,7 @@ Because of the `Authorize` attribute, access is only granted for requests that h
 [Authorize]
 public class UserInfoController : ApiController {
     public IHttpActionResult Get() {
-        var authenticatedUser = User as ClaimsPrincipal;
-        if (authenticatedUser == null) return Unauthorized();
-		
+        var authenticatedUser = User as ClaimsPrincipal;		
         return Ok(authenticatedUser.Claims.Select(c => new {c.Type, c.Value}));
     }
 }

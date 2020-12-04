@@ -14,7 +14,7 @@ PM> Install-Package Dalion.HttpMessageSigning.Verification.AspNetCore
 
 ## Configuration without authentication middleware
 
-Add the following to your DI configuration:
+Add the following to your IoC container:
 
 ```cs
 public static void ConfigureServices(IServiceCollection services) {
@@ -122,7 +122,7 @@ public void ConfigureServices(IServiceCollection services) {
                 "Sample client",
                 SignatureAlgorithm.CreateForVerification(hmacSecret: "yumACY64r%hm"))
         )
-	    // Add registrations for authentication middleware
+        // Add registrations for authentication middleware
         .AddAuthentication(SignedHttpRequestDefaults.AuthenticationScheme)
         .AddSignedRequests(options => {
             options.Realm = "Sample web application";
@@ -136,8 +136,11 @@ Don't forget to add the authentication and authorization middleware in your appl
 public void Configure(IApplicationBuilder app, IWebHostEnvironment env) {
     app
         ...
+        // Very important that the following is added to the pipeline, before any middleware that requires authentication.
         .UseAuthentication()
-        .UseAuthorization();
+        .UseAuthorization()
+        ...
+        .UseEndpoints(endpoints => { endpoints.MapControllers(); });
 }
 ```
 

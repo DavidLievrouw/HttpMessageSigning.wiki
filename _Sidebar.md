@@ -1,5 +1,10 @@
 ##### General
   * [Home](Home)
+
+##### Basics
+  * [Super-duper-happy-paths](Super-duper-happy-paths)
+
+##### Deep dive
   * [Signing requests](Signing-requests)
   * [Verifying signatures](Verifying-signatures-basics)
     * [ASP.NET Core](Verifying-signatures-in-an-ASP.NET-Core-application)
