@@ -140,3 +140,44 @@ Write an extension method to register it as an `INonceStore` in your IoC contain
     }
 ```
 
+# Extensibility: Overriding creation of `ClaimPrincipal` instances
+
+PR [#23](https://github.com/DavidLievrouw/HttpMessageSigning/pull/23) by [zacuke](https://github.com/zacuke) added the ability to override the default implementation of the `IClaimsPrincipalFactory` interface.
+
+You can roll your own implementation. E.g.
+
+```cs
+internal class MyCustomClaimsPrincipalFactory : IClaimsPrincipalFactory {
+    public ClaimsPrincipal CreateForClient(Client client) {
+        if (client == null) throw new ArgumentNullException(nameof(client));
+        
+        var additionalClaims = new[] {new Claim("my-claim", "user.read")};
+
+        return new ClaimsPrincipal(
+            new ClaimsIdentity(
+                new[] {
+                    new Claim(SignedHttpRequestClaimTypes.AppId, client.Id),
+                    new Claim(SignedHttpRequestClaimTypes.Name, client.Name ?? client.Id),
+                    new Claim(SignedHttpRequestClaimTypes.Version, "1.0")
+                }.Concat(additionalClaims),
+                "my-custom-auth-scheme",
+                SignedHttpRequestClaimTypes.Name,
+                SignedHttpRequestClaimTypes.Role));
+    }
+}
+```
+
+And register it in your IoC container. E.g.
+
+```cs
+public static void ConfigureServices(IServiceCollection services) {
+    services
+        ...
+        .AddHttpMessageSignatureVerification()
+        ...
+        .Services.AddSingleton<IClaimsPrincipalFactory, MyCustomClaimsPrincipalFactory>();
+}
+```
+
+> Note: Make sure that you add your custom implementation _after_ the `.AddHttpMessageSignatureVerification()` call.
+> 
