@@ -173,7 +173,7 @@ public void Configuration(IAppBuilder app) {
             Realm = "Sample OWIN application",
             RequestSignatureVerifier = provider.GetRequiredService<IRequestSignatureVerifier>()
         })
-		...
+        ...
 }
 ```
 
