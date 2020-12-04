@@ -70,7 +70,7 @@ namespace SuperDuperHappySigner {
 }
 ```
 
-See the [Super-duper-happy-signer](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/SuperDuperHappySigner) sample project.
+See the [Super-Duper-Happy-Signer](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/SuperDuperHappySigner) sample project.
 
 ## Verifying signatures in an ASP.NET Core application
 
