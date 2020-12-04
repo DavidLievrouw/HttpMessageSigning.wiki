@@ -9,7 +9,12 @@ When communicating over the Internet using the HTTP protocol, it can be desirabl
 
 This repository is a C# implementation of that specification.
 
-# Contents
+# Quick start
+
+#### [Super-duper-happy-paths](Super-duper-happy-paths).
+This page contains some [super-duper-happy-paths](Super-duper-happy-paths).
+
+# Deep dive
 
 #### [Signing requests](Signing-requests)
 This page describes the configuration required to [signing requests](Signing-requests).
@@ -31,6 +36,8 @@ This page describes scenarios for [storing clients and their secrets](Storing-kn
 
 #### [Load-balanced environments](Load-balanced-environments)
 This page describes scenarios for [configurations for load-balanced environments](Load-balanced-environments).
+
+# Contribute
 
 #### [Extensibility](Extensibility)
 This page describes the [extensibility points](Extensibility).

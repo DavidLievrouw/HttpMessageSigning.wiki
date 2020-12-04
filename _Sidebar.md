@@ -1,7 +1,7 @@
 ##### General
   * [Home](Home)
 
-##### Basics
+##### Quick start
   * [Super-duper-happy-paths](Super-duper-happy-paths)
 
 ##### Deep dive
