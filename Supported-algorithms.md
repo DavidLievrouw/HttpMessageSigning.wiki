@@ -65,7 +65,7 @@ public static void ConfigureServices(IServiceCollection services) {
     var cert = new X509Certificate2(File.ReadAllBytes("./dalion.local.pfx"), "CertP@ss123", X509KeyStorageFlags.Exportable);
     
     services
-	    ...
+        ...
         .AddHttpMessageSigning()
         .UseKeyId(KeyId)
         .UseSignatureAlgorithm(SignatureAlgorithm.CreateForSigning(cert));
