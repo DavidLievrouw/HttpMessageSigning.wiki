@@ -11,8 +11,8 @@ This repository is a C# implementation of that specification.
 
 # Quick start
 
-#### [Super-duper-happy-paths](Super-duper-happy-paths)
-This page contains some [super-duper-happy-paths](Super-duper-happy-paths).
+#### [Super-Duper-Happy-Paths](Super-Duper-Happy-Paths)
+This page contains some [Super-Duper-Happy-Paths](Super-Duper-Happy-Paths).
 
 # Deep dive
 
