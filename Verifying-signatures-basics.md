@@ -54,7 +54,7 @@ This configuration is optional, signing and verifying will not throw an `Excepti
 
 You can wire up a logging framework of your choice in the consuming application.
 
-[More information about logging in .NET Core](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/logging/?view=aspnetcore-3.1).
+[More information about logging in .NET Core](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/logging/?view=aspnetcore-5.0).
 
 ## Nonce
 
@@ -75,8 +75,8 @@ The time span during which a `nonce` value is considered to be blocked, is confi
 ## Samples
 
 Samples are available in the repository source:
-  - [Console application (.NET Core 3.1)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/Console)
-  - [ASP.NET Core web application (.NET Core 3.1)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/AspNetCoreWebApplication)
+  - [Console application (.NET 5)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/Console)
+  - [ASP.NET Core web application (.NET 5)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/AspNetCoreWebApplication)
   - [OWIN web application (.NET Framework 4.7.2)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/OwinApplication)
 
 [Contribute](https://github.com/firstcontributions/first-contributions).

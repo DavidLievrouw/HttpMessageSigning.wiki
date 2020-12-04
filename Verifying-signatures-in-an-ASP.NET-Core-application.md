@@ -20,27 +20,23 @@ Add the following to your DI configuration:
 public static void ConfigureServices(IServiceCollection services) {
     services
         ...
-        .AddHttpMessageSignatureVerification(
+        .AddHttpMessageSignatureVerification()
+        .UseAspNetCoreSignatureVerification()
+        .UseClient(
             Client.Create(
-                id: "e0e8dcd638334c409e1b88daf821d135",
-                name: "Sample console app",
-                hmacSecret: "yumACY64r%hm",
-                hashAlgorithm: HashAlgorithmName.SHA256,
-                options => {
-                    options.Claims = new[] {
-                        new Claim(SignedHttpRequestClaimTypes.Role, "users.read")
-                    };
-                }
-            )
-        );
+                new KeyId("e0e8dcd638334c409e1b88daf821d135"),
+                "Sample client",
+                SignatureAlgorithm.CreateForVerification(hmacSecret: "yumACY64r%hm"))
+        )
 }
 ```
 
-This method registers an in-memory _IClientStore_ instance. This store contains a list of all known clients, and their signature settings.
-
-Multiple overloads of _AddHttpMessageSignatureVerification_ are available. Use the one that suits you best.
+This code sample performs the minimum registrations in order to get things working:
+- It registers the `Client` using the default options.
+- It uses an in-memory _IClientStore_ instance.
 
 There are several implementations of the _IClientStore_. The _InMemoryClientStore_ in included in the _Verification_ core package. 
+Call the `.UseClientStore` method during composition, to select another `IClientStore` implementation.
 You can also roll your own, by implementing the interface. [Contributions are appreciated](https://github.com/firstcontributions/first-contributions).
 
 A _Client_ represents a known application (by the server). It also contains the information that is necessary for signature verification.
@@ -85,7 +81,7 @@ public class HttpRequestSignatureParser {
 
     public async Task Verify(HttpRequest request) {
         var options = new SignedRequestAuthenticationOptions {
-            Realm = "Sample application",
+            Realm = "Sample web application",
             OnSignatureParsed = (httpRequest, signature) => {
                 _logger.LogDebug("Parsed signature for client with key '{0}'.", signature.KeyId);
                 return Task.CompletedTask;
@@ -107,7 +103,7 @@ public class HttpRequestSignatureParser {
 ```
 
 This manual verification can be used in any kind of application. But most of the time, this will be used in [OWIN](http://owin.org) or [ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core).
-For your convenience, we provide middleware for each of those.
+We provide middleware for each of those.
 
 ## Configuration with authentication middleware
 
@@ -117,14 +113,16 @@ Add the following to your DI configuration. Notice the additional lines to add r
 public void ConfigureServices(IServiceCollection services) {
     services
         ...
-        .AddHttpMessageSignatureVerification(
+        // Register required services
+        .AddHttpMessageSignatureVerification()
+        .UseAspNetCoreSignatureVerification()
+        .UseClient(
             Client.Create(
-                id: "e0e8dcd638334c409e1b88daf821d135",
-                name: "Sample console app",
-                hmacSecret: "yumACY64r%hm"
-            )
+                new KeyId("e0e8dcd638334c409e1b88daf821d135"),
+                "Sample client",
+                SignatureAlgorithm.CreateForVerification(hmacSecret: "yumACY64r%hm"))
         )
-	// Add registrations for authentication middleware
+	    // Add registrations for authentication middleware
         .AddAuthentication(SignedHttpRequestDefaults.AuthenticationScheme)
         .AddSignedRequests(options => {
             options.Realm = "Sample web application";
@@ -132,9 +130,7 @@ public void ConfigureServices(IServiceCollection services) {
 }
 ```
 
-The _AddHttpMessageSignatureVerification_ is the same as without authentication middleware.
-
-Add the following middleware in your application:
+Don't forget to add the authentication and authorization middleware in your application:
 
 ```cs
 public void Configure(IApplicationBuilder app, IWebHostEnvironment env) {
@@ -170,4 +166,4 @@ When the signature verification fails, a 401 - Unauthorized response code is ret
 
 ## Samples
 
-A sample is available in the repository source: [ASP.NET Core web application (.NET Core 3.1)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/AspNetCoreWebApplication)
+A sample is available in the repository source: [ASP.NET Core web application (.NET 5)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/AspNetCoreWebApplication)

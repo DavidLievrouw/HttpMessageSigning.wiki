@@ -31,23 +31,16 @@ Add the following to your DI configuration:
 public static void ConfigureServices(IServiceCollection services) {
     services
         ...
-        .AddHttpMessageSigning(
-            new KeyId("e0e8dcd638334c409e1b88daf821d135"),
-            provider => new SigningSettings {
-                SignatureAlgorithm = SignatureAlgorithm.CreateForSigning("yumACY64r%hm"),
-                DigestHashAlgorithm = HashAlgorithmName.SHA256,
-                EnableNonce = true,
-                Expires = TimeSpan.FromMinutes(1),
-                RequestTargetEscaping = RequestTargetEscaping.RFC3986,
-                Headers = new [] {
-                    (HeaderName)"Dalion-App-Id"
-                }
-            });
+        .AddHttpMessageSigning()
+        .UseKeyId(new KeyId("e0e8dcd638334c409e1b88daf821d135"))
+        .UseSignatureAlgorithm(SignatureAlgorithm.CreateForSigning(hmcaSecret: "yumACY64r%hm"));
 }
 ```
 
-The _KeyId_ is an opaque string that is used by the server to identify the known client. It should be unique for every client application.
-The _SigningSettings_ provide the ability to configure the way that messages are signed.
+There are several `.Use...()` extension methods available. They all configure properties of a `SigningSettings` object, associated with the specified `KeyId`.
+
+The `KeyId` is an opaque string that is used by the server to identify the known client. It should be unique for every client application.
+The `_`SigningSettings` provide the ability to configure the way that messages are signed.
 
 | Property | Required | Description | Default value |
 | ------ | ------ | ------ | ------ |
@@ -62,7 +55,7 @@ The _SigningSettings_ provide the ability to configure the way that messages are
 | ```Headers``` | no | The additional headers that should also be included in the signature calculation. | ```Array.Empty<HeaderName>()```
 | ```Events``` | no | Adds the ability to configure callbacks when requests are signed. | [none]
 
-Multiple overloads of _AddHttpMessageSigning_ are available. Use the one that suits you best.
+Multiple overloads of _AddHttpMessageSigning_ are available. Use the one that suits your needs best.
 
 ## Logging
 Several services have an optional dependency to `ILogger<T>`, of the [Microsoft.Extensions.Logging](https://www.nuget.org/packages/Microsoft.Extensions.Logging/) package.
@@ -76,7 +69,7 @@ You can wire up a logging framework of your choice in the consuming application.
 
 ## Usage
 
-When configured, a _RequestSignerFactory_ is registered in your composition root. Example usage:
+When configured, an `IRequestSignerFactory` is registered in your composition root. Example usage:
 
 ```cs
 public class SignRequestService {
@@ -89,18 +82,18 @@ public class SignRequestService {
     }
 
     public async Task<HttpResponseMessage> SendSignedRequest(HttpRequestMessage request, CancellationToken cancellationToken) {
-        var requestSigner = _requestSignerFactory.CreateFor(keyId: "f1ed1eff7ca4429abe1abbbe9ae6419a");
+        var requestSigner = _requestSignerFactory.CreateFor(keyId: "e0e8dcd638334c409e1b88daf821d135");
         await requestSigner.Sign(request);
         return await _httpClient.SendAsync(request, cancellationToken);
     }
 }
 ```
 
-We recommend that you use a delegating handler for your _HttpClient_, instead of manually signing.
+Alternatively, you can use a delegating handler for your `HttpClient`, instead of manually signing.
 
 ## Using a custom [delegating handler](https://www.stevejgordon.co.uk/httpclientfactory-aspnetcore-outgoing-request-middleware-pipeline-delegatinghandlers)
 
-We recommend using a custom delegating handler in your _HttpClient_ pipeline.
+We recommend using a custom delegating handler in your `HttpClient` pipeline.
 
 ```cs
 public class SignApiRequestHandler : DelegatingHandler {
@@ -142,17 +135,19 @@ This library has the ability to verify that the request body has not been tamper
 Digest: SHA-256=RA1E8y/pYWwNhV2Emk+DxFNr9m9P4N/SlMsEOBfgsGc=
 ```
 
-The _SigningSettings_ contain a _DigestHashAlgorithm_ property. When this is set to ```default```, this feature is disabled.
-When set to a valid _HashAlgorithmName_ (e.g. ```HashAlgorithmName.SHA256```), the digest header value will be calculated using the specified algorithm, when it is missing.
-When the request to sign already specifies a digest header, the value is not changed or calculated again.
+The `SigningSettings` contain a `DigestHashAlgorithm` property. When this is set to `default`, this feature is disabled.
 
-When verifying, the server will perform the same calculation, to verify that the body of the request has not been changed by a third party.
+When set to a valid `HashAlgorithmName` (e.g. `HashAlgorithmName.SHA256`), the digest header value will be calculated using the specified algorithm.
 
-This functionality is disabled by default, enable it by setting the _DigestHashAlgorithm_ property of the _SigningSettings_ to a non-default value.
+> Note: When the request to sign already specifies a digest header, the value is not changed or calculated again.
+
+When verifying, the server will perform the same calculation, to verify that the body of the request has not been changed since the request was sent.
+
+This functionality is disabled by default, enable it by setting the `DigestHashAlgorithm` property of the `SigningSettings` to a non-default value. Or use the `.UseDigestAlgorithm()` method during composition.
 
 ## Nonce value
 
-A new feature in v3.0.0 of this package is the ability to add a `Nonce` value. This is a unique value, per signature, that is sent in the _Authorization_ header. It is also taken into account when generating the signature string.
+You have the ability to add a `Nonce` value. This is a unique value, per signature, that is sent in the _Authorization_ header. It is also taken into account when generating the signature string.
 
 ```
 nonce="38brRy8BLUajMbUqWumXPg",signature="DUKQVjiirGMMaMOy9qIwKMro46R3BlLsvUQkw1/8sKQ="
@@ -163,7 +158,7 @@ This also means that retries in client code will need to be re-signed.
 
 Because the `Nonce` value is taken into account when generating the signature string, a malicious party is unable to change the nonce value in the _Authorization_ header. Signature string verification will fail.
 
-You can enable or disable this behavior by setting the `EnableNonce` property of `SigningSettings`.
+You can enable or disable this behavior by setting the `EnableNonce` property of `SigningSettings`. Or use the `.UseNonce()` method during composition.
 
 ## URI escaping
 By default, when creating the signature string, the value of the `(request-target)` pseudo-header is escaped according to [RFC 3986](https://tools.ietf.org/html/rfc3986). You can escape the request URI yourself before signing, but that's not a requirement. The [signing package](https://www.nuget.org/packages/Dalion.HttpMessageSigning.Signing/) can perform escaping for you.

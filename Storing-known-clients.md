@@ -15,27 +15,27 @@ More implementations could be added in the future, and you can to roll your own.
 
 ## Configure InMemoryClientStore
 
+When doing IoC registrations for verification, the default `InMemoryClientStore` is registered automatically.
+
 The `InMemoryClientStore` is included in the `Dalion.HttpMessageSigning.Verification` package. You do not need to install anything else.
 
-Specify the `IClientStore` in your IoC container.
+Specify the `IClientStore` in your IoC container. Register clients by using the `.UseClient()` method.
 
 ```cs
 public static void ConfigureServices(IServiceCollection services) {
-    var cert = new X509Certificate2(File.ReadAllBytes("./dalion.local.pfx"), "CertP@ss123", X509KeyStorageFlags.Exportable);
-    
     services
         ...
-        .AddHttpMessageSignatureVerification(
+        .AddHttpMessageSignatureVerification()
+        .UseClient(
             Client.Create(
-                id: "e0e8dcd638334c409e1b88daf821d135",
-                name: "Sample console app",
-                SignatureAlgorithm.CreateForVerification(cert)
-            )
+                new KeyId("e0e8dcd638334c409e1b88daf821d135"),
+                "Sample client",
+                SignatureAlgorithm.CreateForVerification(hmacSecret: "yumACY64r%hm"))
         );
 }
 ```
 
-There are a number of convenience overloads to the _AddHttpMessageSignatureVerification_ and `Client.Create` methods. Use the ones that suits your needs best.
+There are a number of convenience overloads to the `Client.Create` method. Use the one that suits your needs best.
 
 In this example, for simplicity, we register the clients inline, during composition.
 As an alternative, you can inject `IClientStore` into a helper service that would perform client registrations. An example:
@@ -52,14 +52,11 @@ public class ClientCreator {
         if (string.IsNullOrEmpty(secret)) throw new ArgumentException("Value cannot be null or empty.", nameof(secret));
         if (string.IsNullOrEmpty(name)) throw new ArgumentException("Value cannot be null or empty.", nameof(name));
         
-        var newClient = new Client(
-            id: keyId,
-            name: name,
-            signatureAlgorithm: SignatureAlgorithm.CreateForVerification(secret, HashAlgorithmName.SHA512),
-            nonceLifetime: TimeSpan.FromMinutes(5),
-            clockSkew: TimeSpan.FromSeconds(30),
-            requestTargetEscaping: RequestTargetEscaping.RFC3986,
-            claims: new Claim(SignedHttpRequestClaimTypes.Role, "user.read"));
+        var newClient = Client.Create(
+            keyId,
+            name,
+            SignatureAlgorithm.CreateForVerification(hmacSecret: "yumACY64r%hm"),
+            options => options.Claims = new[] {new Claim(SignedHttpRequestClaimTypes.Role, "user.read")});
 
         return _clientStore.Register(newClient);
     }
@@ -88,7 +85,7 @@ And register it in your IoC container:
 public void ConfigureServices(IServiceCollection services) {
     services
         .AddHttpMessageSignatureVerification()
-        .AddMongoDbClientStore(provider => new MongoDbClientStoreSettings {
+        .UseMongoDbClientStore(provider => new MongoDbClientStoreSettings {
             ConnectionString = "mongodb://localhost:27017/HttpMessageSigningDb",
             CollectionName = "known_clients",
             ClientCacheEntryExpiration = TimeSpan.FromMinutes(3),
@@ -104,7 +101,7 @@ The `SharedSecretEncryptionKey` property specifies the symmetric key to use when
 To disable HMAC key encryption, omit this setter, or specify `SharedSecretEncryptionKey.Empty`.
 This setting has no effect on storing Clients using `RSA` or `ECDsa` signature algorithms.
 
-There are a number of convenience overloads to the _AddMongoDbClientStore_ method. Use the one that suits your needs.
+There are a number of convenience overloads to the `UseMongoDbClientStore` method. Use the one that suits your needs best.
 
 ## Client registration
 
@@ -146,11 +143,13 @@ Register it in your IoC container:
 public void ConfigureServices(IServiceCollection services) {
     services
 	    .AddHttpMessageSignatureVerification()
-	    .AddSingleton<IClientStore, MyCustomClientStore>();
+	    .UseClientStore(new MyCustomClientStore());
 }
 ```
 
+Several overloads of the `.UseClientStore()` are available. Use the one that suits your needs best.
+
 ## Samples
 
-A sample is available in the repository source: [ASP.NET Core web application (.NET Core 3.1)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/AspNetCoreWebApplication)
+A sample is available in the repository source: [ASP.NET Core web application (.NET 5)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/AspNetCoreWebApplication)
 

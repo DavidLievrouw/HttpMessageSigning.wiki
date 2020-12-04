@@ -84,13 +84,15 @@ Implement the `IClientStore` interfaces:
     }
 ```
 
-And register it as an `IClientStore` in your IoC container, e.g.
+We recommend that you write some optional syntactical sugar.
+Write an extension method to register it as the `IClientStore` in your IoC container, e.g.
 ```cs
-    public static IServiceCollection AddRedisClientStore(this IServiceCollection services) {
-        return services
-            .AddSingleton<IClientStore, RedisClientStore>();
+    public static IHttpMessageSigningVerificationBuilder UseRedisClientStore(this IHttpMessageSigningVerificationBuilder builder) {
+        return builder.UseClientStore(new RedisClientStore());
     }
 ```
+
+Several overloads of the `.UseClientStore()` method are available. Use the one that suits your needs best.
 
 ## Nonces
 
@@ -128,11 +130,13 @@ Implement the `INonceStore` interface:
     }
 ```
 
-And register it as an `INonceStore` in your IoC container, e.g.
+We recommend that you write some optional syntactical sugar.
+Write an extension method to register it as an `INonceStore` in your IoC container, e.g.
+
 ```cs
-    public static IServiceCollection AddRedisNonceStore(this IServiceCollection services) {
-        return services
-            .AddSingleton<INonceStore, RedisNonceStore>();
+    public static IHttpMessageSigningVerificationBuilder UseRedisNonceStore(this IHttpMessageSigningVerificationBuilder builder) {
+        builder.Services.AddSingleton<INonceStore, RedisNonceStore>();
+        return builder;
     }
 ```
 

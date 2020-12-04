@@ -23,23 +23,14 @@ public static class IocStartup {
         var services = new ServiceCollection();
 
         services
-            .AddLogging(builder => {
-                builder
-                    .SetMinimumLevel(LogLevel.Trace)
-                    .AddConsole();
-            })
-            .AddHttpMessageSignatureVerification(
+            ...
+            .AddHttpMessageSignatureVerification()
+            .UseOwinSignatureVerification()
+            .UseClient(
                 Client.Create(
-                    id: "e0e8dcd638334c409e1b88daf821d135",
-                    name: "Sample console app",
-                    hmacSecret: "yumACY64r%hm",
-                    hashAlgorithm: HashAlgorithmName.SHA256,
-                    options => {
-                        options.Claims = new[] {
-                            new Claim(SignedHttpRequestClaimTypes.Role, "users.read")
-                        };
-                    }
-                )
+                    new KeyId("e0e8dcd638334c409e1b88daf821d135"),
+                    "Sample client",
+                    SignatureAlgorithm.CreateForVerification(hmacSecret: "yumACY64r%hm"))
             );
 
         return services.BuildServiceProvider();
@@ -47,11 +38,12 @@ public static class IocStartup {
 }
 ```
 
-This method registers an _IClientStore_ instance. This store contains a list of all known clients, and their signature settings.
-
-Multiple overloads of _AddHttpMessageSignatureVerification_ are available. Use the one that suits you best.
+This code sample performs the minimum registrations in order to get things working:
+- It registers the `Client` using the default options.
+- It uses an in-memory _IClientStore_ instance.
 
 There are several implementations of the _IClientStore_. The _InMemoryClientStore_ in included in the _Verification_ core package. 
+Call the `.UseClientStore` method during composition, to select another `IClientStore` implementation.
 You can also roll your own, by implementing the interface. [Contributions are appreciated](https://github.com/firstcontributions/first-contributions).
 
 A _Client_ represents a known application (by the server). It also contains the information that is necessary for signature verification.
@@ -109,18 +101,13 @@ In this example, we use [ASP.NET WebApi](https://dotnet.microsoft.com/apps/aspne
 Because of the `Authorize` attribute, access is only granted for requests that have a valid signature.
 
 ```cs
-[Authorize(Roles = "user.read")]
+[Authorize]
 public class UserInfoController : ApiController {
     public IHttpActionResult Get() {
         var authenticatedUser = User as ClaimsPrincipal;
         if (authenticatedUser == null) return Unauthorized();
 		
-        return Ok(
-            authenticatedUser.Claims
-                .Select(c => new {
-                    c.Type, c.Value
-                })
-                .ToList());
+        return Ok(authenticatedUser.Claims.Select(c => new {c.Type, c.Value}));
     }
 }
 ```

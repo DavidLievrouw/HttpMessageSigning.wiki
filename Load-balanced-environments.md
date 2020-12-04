@@ -33,11 +33,15 @@ Register it in your IoC container, to use it instead of the default `InMemoryCli
 public void ConfigureServices(IServiceCollection services) {
     services
         .AddHttpMessageSignatureVerification()
-        .AddMongoDbClientStore(provider => new MongoDbClientStoreSettings {
+        .UseMongoDbClientStore(provider => new MongoDbClientStoreSettings {
             ConnectionString = "mongodb://localhost:27017/HttpMessageSigningDb",
             CollectionName = "known_clients",
             ClientCacheEntryExpiration = TimeSpan.FromMinutes(3),
             SharedSecretEncryptionKey = "The_Big_S3cr37"
+        })
+        .UseMongoDbNonceStore(provider => new MongoDbNonceStoreSettings {
+            ConnectionString = "mongodb://localhost:27017/HttpMessageSigningDb",
+            CollectionName = "client_nonces"
         });
 }
 ```
@@ -47,9 +51,9 @@ You can disable in-memory caching by setting this property to `TimeSpan.Zero`.
 
 The `SharedSecretEncryptionKey` property specifies the symmetric key to use when encrypting the HMAC key for storage in MongoDB.
 To disable HMAC key encryption, omit this setter, or specify `SharedSecretEncryptionKey.Empty`.
-This setting has no effect on storing Clients using `RSA` or `ECDsa` signature algorithms.
+This setting has no effect on storing Clients using `RSA` or `ECDsa` signature algorithms. Only the public key is stored server-side, and is... you know... _public_.
 
-There are a number of convenience overloads to the _AddMongoDbClientStore_ method. Use the one that suits your needs.
+There are a number of convenience overloads to the `UseMongoDbClientStore` method. Use the one that suits your needs.
 
 ## Configure MongoDbNonceStore
 
@@ -59,7 +63,7 @@ Register it in your IoC container, to use it instead of the default `InMemoryNon
 public void ConfigureServices(IServiceCollection services) {
     services
         .AddHttpMessageSignatureVerification()
-        .AddMongoDbNonceStore(provider => new MongoDbNonceStoreSettings {
+        .UseMongoDbNonceStore(provider => new MongoDbNonceStoreSettings {
             ConnectionString = "mongodb://localhost:27017/HttpMessageSigningDb",
             CollectionName = "client_nonces"
         });
@@ -68,9 +72,9 @@ public void ConfigureServices(IServiceCollection services) {
 
 A [TTL-index](https://docs.mongodb.com/manual/core/index-ttl/) is used to automatically delete expired nonces from the collection.
 
-There are a number of convenience overloads to the _AddMongoDbNonceStore_ method. Use the one that suits your needs.
+There are a number of convenience overloads to the `UseMongoDbNonceStore` method. Use the one that suits your needs.
 
 ## Samples
 
-A sample is available in the repository source: [ASP.NET Core web application (.NET Core 3.1)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/AspNetCoreWebApplication)
+A sample is available in the repository source: [ASP.NET Core web application (.NET 5)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/AspNetCoreWebApplication)
 

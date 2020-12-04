@@ -12,16 +12,14 @@ You configure it by:
 We support [HMAC](https://en.wikipedia.org/wiki/HMAC) as symmetric cryptographic algorithm. Client and server share the secret of the client. This is the easiest set-up, but it comes with a greater security risk, because multiple parties know about the secret.
 
 #### For signing
+
 ```cs
 public static void ConfigureServices(IServiceCollection services) {
     services
         ...
-        .AddHttpMessageSigning(
-            new KeyId("e0e8dcd638334c409e1b88daf821d135"),
-            provider => new SigningSettings {
-                SignatureAlgorithm = SignatureAlgorithm.CreateForSigning("yumACY64r%hm"),
-                ...
-            });
+        .AddHttpMessageSigning()
+        .UseKeyId(KeyId)
+        .UseSignatureAlgorithm(SignatureAlgorithm.CreateForSigning(Secret, HashAlgorithmName.SHA512));
 }
 ```
 
@@ -38,19 +36,19 @@ var signatureAlgorithm = new HMACSignatureAlgorithm("yumACY64r%hm", HashAlgorith
 public static void ConfigureServices(IServiceCollection services) {
     services
         ...
-        .AddHttpMessageSignatureVerification(
+        .AddHttpMessageSignatureVerification()
+        .UseClient(
             Client.Create(
-                id: "e0e8dcd638334c409e1b88daf821d135",
-                name: "Sample console app",
-                hmacSecret: "yumACY64r%hm"
-            )
+                new KeyId("e0e8dcd638334c409e1b88daf821d135"),
+                "Sample client",
+                SignatureAlgorithm.CreateForVerification(hmacSecret: "yumACY64r%hm"))
         );
 }
 ```
 
 Several overloads of the `Client.Create` method are available. Use the one that suits your needs best.
 
-You can also just "new up" a SignatureAlgorithm, if you prefer:
+You can also just "new up" a `SignatureAlgorithm`, if you prefer:
 
 ```cs
 var signatureAlgorithm = new HMACSignatureAlgorithm("yumACY64r%hm", HashAlgorithmName.SHA512);
@@ -68,12 +66,9 @@ public static void ConfigureServices(IServiceCollection services) {
     
     services
 	    ...
-        .AddHttpMessageSigning(
-            new KeyId("4d8f14b6c4184dc1b677c88a2b60bfd2"),
-            provider => new SigningSettings {
-                SignatureAlgorithm = SignatureAlgorithm.CreateForSigning(cert),
-                ...
-            });
+        .AddHttpMessageSigning()
+        .UseKeyId(KeyId)
+        .UseSignatureAlgorithm(SignatureAlgorithm.CreateForSigning(cert));
 }
 ```
 
@@ -103,12 +98,12 @@ public static void ConfigureServices(IServiceCollection services) {
     
     services
         ...
-        .AddHttpMessageSignatureVerification(
+        .AddHttpMessageSignatureVerification()
+        .UseClient(
             Client.Create(
-                id: "e0e8dcd638334c409e1b88daf821d135",
-                name: "Sample console app",
-                SignatureAlgorithm.CreateForVerification(cert)
-            )
+                new KeyId("e0e8dcd638334c409e1b88daf821d135"),
+                "Sample client",
+                SignatureAlgorithm.CreateForVerification(cert))
         );
 }
 ```
