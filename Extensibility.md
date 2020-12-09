@@ -175,9 +175,10 @@ public static void ConfigureServices(IServiceCollection services) {
         ...
         .AddHttpMessageSignatureVerification()
         ...
-        .Services.AddSingleton<IClaimsPrincipalFactory, MyCustomClaimsPrincipalFactory>();
+        .UseClaimsPrincipalFactory(new MyCustomClaimsPrincipalFactory());
 }
 ```
 
-> Note: Make sure that you add your custom implementation _after_ the `.AddHttpMessageSignatureVerification()` call.
-> 
+There are several overloads to the `.UseClaimsPrincipalFactory()` method. Use the one that suits your needs best.
+
+> Note: The `.UseClaimsPrincipalFactory()` method is available starting from v6.1. For v6.0 and earlier, use the `services.AddSingleton<IClaimsPrincipalFactory, CustomClaimsPrincipalFactory>()` method instead. And make sure that you add your custom implementation _after_ the `.AddHttpMessageSignatureVerification()` call.
