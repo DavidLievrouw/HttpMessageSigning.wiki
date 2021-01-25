@@ -14,13 +14,15 @@ This repository is a C# implementation of that specification.
 #### [Super-Duper-Happy-Paths](Super-Duper-Happy-Paths)
 This page contains some [Super-Duper-Happy-Paths](Super-Duper-Happy-Paths).
 
-# Deep dive
+#### [NuGet packages](NuGet-packages)
+This page contains an index of the supported [NuGet packages](NuGet-packages).
+
+# Signing
 
 #### [Signing requests](Signing-requests)
 This page describes the configuration required to [signing requests](Signing-requests).
 
-#### [Supported cryptographic algorithms](Supported-algorithms)
-This page describes the [supported cryptographic algorithms](Supported-algorithms).
+# Verifying
 
 #### [Verifying signatures basics](Verifying-signatures-basics)
 This page describes the [verify signatures basics](Verifying-signatures-basics).
@@ -33,6 +35,11 @@ This page describes the configuration required to [verify signatures in an OWIN 
 
 #### [Storing known clients](Storing-known-clients)
 This page describes scenarios for [storing clients and their secrets](Storing-known-clients).
+
+# Deep dive
+
+#### [Supported cryptographic algorithms](Supported-algorithms)
+This page describes the [supported cryptographic algorithms](Supported-algorithms).
 
 #### [Load-balanced environments](Load-balanced-environments)
 This page describes scenarios for [configurations for load-balanced environments](Load-balanced-environments).

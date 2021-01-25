@@ -7,9 +7,10 @@ To do this, the server needs to be aware of the signing settings and configurati
 
 A signature contains a _KeyId_ value, that can be used to uniquely identify the client that sends the request. The server will use that value to look up the registered _Client_.
 
-We currently provide two implementations of a _ClientStore_:
-  - `InMemoryClientStore`
-  - `MongoDbClientStore`
+We currently provide a couple of implementations of a _ClientStore_:
+  - `InMemoryClientStore`: Store in an in-memory cache.
+  - `MongoDbClientStore`: Store in MongoDB.
+  - `SqlServerClientStore`: Store in Sql Server.
 
 More implementations could be added in the future, and you can to roll your own.
 
@@ -69,39 +70,13 @@ Obviously, we do not recommend storing sensitive keys and secrets in your source
 
 The `MongoDbClientStore` is included in the _Dalion.HttpMessageSigning.Verification.MongoDb_ package. Install into your .NET Core or .NET Framework project:
 
-```bash
-dotnet add package Dalion.HttpMessageSigning.Verification.MongoDb
-```
+See [Load-balanced environments](Load-balanced-environments) for further instructions.
 
-or
+## Configure SqlServerClientStore
 
-```ps
-PM> Install-Package Dalion.HttpMessageSigning.Verification.MongoDb
-```
+The `SqlServerClientStore` is included in the _Dalion.HttpMessageSigning.Verification.SqlServer_ package. Install into your .NET Core or .NET Framework project:
 
-And register it in your IoC container:
-
-```cs
-public void ConfigureServices(IServiceCollection services) {
-    services
-        .AddHttpMessageSignatureVerification()
-        .UseMongoDbClientStore(provider => new MongoDbClientStoreSettings {
-            ConnectionString = "mongodb://localhost:27017/HttpMessageSigningDb",
-            CollectionName = "known_clients",
-            ClientCacheEntryExpiration = TimeSpan.FromMinutes(3),
-            SharedSecretEncryptionKey = "The_Big_S3cr37"
-        });
-}
-```
-
-The `ClientCacheEntryExpiration` property specifies the amount of time that `Client`s are cached in memory. During that time, the Mongo collection is not queried when verifying signatures.
-You can disable in-memory caching by setting this property to `TimeSpan.Zero`.
-
-The `SharedSecretEncryptionKey` property specifies the symmetric key to use when encrypting the HMAC key for storage in MongoDB.
-To disable HMAC key encryption, omit this setter, or specify `SharedSecretEncryptionKey.Empty`.
-This setting has no effect on storing Clients using `RSA` or `ECDsa` signature algorithms.
-
-There are a number of convenience overloads to the `UseMongoDbClientStore` method. Use the one that suits your needs best.
+See [Load-balanced environments](Load-balanced-environments) for further instructions.
 
 ## Client registration
 

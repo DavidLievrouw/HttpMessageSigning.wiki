@@ -47,7 +47,10 @@ Parse your input to an instance of `HttpRequestForVerification`, and pass it to 
 As an example, see the [ASP.NET Core wrapper](https://github.com/DavidLievrouw/HttpMessageSigning/blob/master/src/HttpMessageSigning.Verification.AspNetCore/RequestSignatureVerifier.cs).
 
 # Extensibility: Additional target stacks for storing clients and nonces
-Currently, we support [in-memory](Storing-known-clients) and [MongoDb](Storing-known-clients) storage.
+
+Currently, we support [in-memory](Storing-known-clients), [Sql Server](Storing-known-clients) and [MongoDb](Storing-known-clients) storage.
+
+You can implement a custom target, by performing the following steps:
 
 ## Clients
 
