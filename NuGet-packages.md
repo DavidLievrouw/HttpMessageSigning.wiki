@@ -46,6 +46,11 @@ It also contains the default in-memory _client_ and _nonce_ stores.
 
 <br />
 
+- ![New](new32.png) [![Nuget](https://img.shields.io/nuget/v/Dalion.HttpMessageSigning?label=Dalion.HttpMessageSigning.Verification.FileSystem)](https://www.nuget.org/packages/Dalion.HttpMessageSigning.Verification.FileSystem/) [![Nuget](https://img.shields.io/nuget/dt/Dalion.HttpMessageSigning.Verification.FileSystem)](https://www.nuget.org/packages/Dalion.HttpMessageSigning.Verification.FileSystem/)
+<br/>For persisted clients and nonces, you can use these alternative filesystem-backed client and nonce store implementations.
+
+<br />
+
 ## Third-party packages
 
 [TBA]

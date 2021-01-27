@@ -27,14 +27,19 @@ This page describes the configuration required to [signing requests](Signing-req
 #### [Verifying signatures basics](Verifying-signatures-basics)
 This page describes the [verify signatures basics](Verifying-signatures-basics).
 
+#### [Registering clients](Verifying-signatures-registering-clients)
+This page describes how to [add registered Clients](Verifying-signatures-registering-clients).
+
 #### [Verifying signatures in an ASP.NET Core application](Verifying-signatures-in-an-ASP.NET-Core-application)
 This page describes the configuration required to [verify signatures in an ASP.NET Core application](Verifying-signatures-in-an-ASP.NET-Core-application).
 
 #### [Verifying signatures in an OWIN application](Verifying-signatures-in-an-OWIN-application)
 This page describes the configuration required to [verify signatures in an OWIN application](Verifying-signatures-in-an-OWIN-application).
 
-#### [Storing known clients](Storing-known-clients)
-This page describes scenarios for [storing clients and their secrets](Storing-known-clients).
+## Storage
+
+#### [Server-side storage](Server-side-storage)
+This page describes scenarios for [server-side storage](Server-side-storage).
 
 # Deep dive
 

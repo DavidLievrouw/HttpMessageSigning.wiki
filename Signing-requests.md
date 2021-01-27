@@ -139,7 +139,9 @@ The `SigningSettings` contain a `DigestHashAlgorithm` property. When this is set
 
 When set to a valid `HashAlgorithmName` (e.g. `HashAlgorithmName.SHA256`), the digest header value will be calculated using the specified algorithm.
 
-> Note: When the request to sign already specifies a digest header, the value is not changed or calculated again.
+> **Note**
+> 
+> When the request to sign already specifies a digest header, the value is not changed or calculated again.
 
 When verifying, the server will perform the same calculation, to verify that the body of the request has not been changed since the request was sent.
 
