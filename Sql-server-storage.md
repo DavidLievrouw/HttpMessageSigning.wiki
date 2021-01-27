@@ -132,8 +132,6 @@ This setting has no effect on storing Clients using `RSA` or `ECDsa` signature a
 
 There are a number of convenience overloads to the `UseSqlServerClientStore` method. Use the one that suits your needs best.
 
-To register `Client` instances, see [Storing known clients](Storing-known-clients).
-
 > **Note**
 > 
 > Ensure that the SQL login has _read_ and _write_ permissions on the SQL tables.

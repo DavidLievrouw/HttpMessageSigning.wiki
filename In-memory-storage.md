@@ -26,8 +26,6 @@ public static void ConfigureServices(IServiceCollection services) {
 }
 ```
 
-When doing IoC registrations for verification, the default `InMemoryClientStore` is registered automatically.
-
 ## Nonce store configuration
 
 Register verification in your IoC container. This implies the use of the `InMemory` strategy. No additional configuration is needed. E.g.
@@ -39,8 +37,6 @@ public static void ConfigureServices(IServiceCollection services) {
         .AddHttpMessageSignatureVerification();
 }
 ```
-
-When doing IoC registrations for verification, the default `InMemoryNonceStore` is registered automatically.
 
 ## Samples
 

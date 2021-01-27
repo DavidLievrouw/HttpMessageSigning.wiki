@@ -50,7 +50,7 @@ As an example, see the [ASP.NET Core wrapper](https://github.com/DavidLievrouw/H
 
 See [Server-side storage](Server-side-storage#roll-your-own-client-store) for more information to roll-your-own.
 
-# Overriding creation of `ClaimPrincipal` instances
+# Overriding creation of `ClaimsPrincipal` instances
 
 PR [#23](https://github.com/DavidLievrouw/HttpMessageSigning/pull/23) by [zacuke](https://github.com/zacuke) added the ability to override the default implementation of the `IClaimsPrincipalFactory` interface.
 
