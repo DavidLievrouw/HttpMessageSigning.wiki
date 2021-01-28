@@ -3,6 +3,7 @@
 
 ##### Quick start
   * [Super-duper-happy-paths](Super-duper-happy-paths)
+  * [NuGet packages](NuGet-packages)
 
 ##### Signing
   * [Signing requests](Signing-requests)
