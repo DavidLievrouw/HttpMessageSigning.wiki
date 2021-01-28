@@ -69,6 +69,15 @@ Write an extension method to register it as the `IClientStore` in your IoC conta
     }
 ```
 
+> **Note**
+> 
+> Notice that there is no `Delete` method declared on the interface. We are of the opinion that this should not be a responsibility of this package, but rather of the containing application. 
+> There will always be business rules determining whether or not a `Client` can be deleted, that are out of the scope of this package. E.g. You would need to implement logic that would allow a `Client` to only delete itself, not others. Or only allow deletion of `Client`s that have a certain claim.
+> 
+> Declaring this method on the interface, would force all implementers to add this behavior.
+> 
+> [Let us know](https://github.com/DavidLievrouw/HttpMessageSigning/issues) what you think.
+
 ## Roll your own Nonce store
 
 Add a reference to the `Verification` NuGet package in your project:
@@ -114,3 +123,9 @@ Write an extension method to register it as an `INonceStore` in your IoC contain
         return builder;
     }
 ```
+
+> **Note**
+> 
+> We recommend that you include some kind of mechanism to remove expired nonces. Otherwise, your store will just keep on growing in size. And they are one-time throw-away values, anyway. Some examples:
+> - [Auto-cleanup routine for Sql Server](https://github.com/DavidLievrouw/HttpMessageSigning/blob/master/src/HttpMessageSigning.Verification.SqlServer/ExpiredNoncesCleaner.cs)
+> - [TTL-index for MongoDB](https://github.com/DavidLievrouw/HttpMessageSigning/blob/master/src/HttpMessageSigning.Verification.MongoDb/MongoDbNonceStore.cs)
