@@ -11,15 +11,15 @@ These _stores_ basically provide _state_ data to the verification server.
 
 ## Storage
 
-The _InMemory_ stores are available in the core `Dalion.HttpMessageSigning.Verification` package, and represent the default behavior.
+The _InMemory_ stores are included in the base `Dalion.HttpMessageSigning.Verification` package, and represent the default behavior.
 
-But several other options are available.
+But several other options are available. And you could roll-your-own.
 
 Obviously, in load-balanced environments, an in-memory cache has to be shared between nodes. This is where the other options come into play. You can use the alternatives as a [Distributed Cache](https://en.wikipedia.org/wiki/Distributed_cache#:~:text=In%20computing%2C%20a%20distributed%20cache,database%20and%20web%20session%20data.).
 
 ## First-party options
 
-These are the alternative stores that we provide:
+These are the stores that we currently support:
 
 - [InMemory](In-memory-storage)
 - [MongoDB](Mongodb-storage)
