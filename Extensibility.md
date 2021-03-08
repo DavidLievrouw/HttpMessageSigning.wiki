@@ -4,6 +4,8 @@ On this page:
 - [Additional target stacks for verification](#Additional-target-stacks-for-verification)
 - [Additional target stacks for storing clients and nonces](#Additional-target-stacks-for-storing-clients-and-nonces)
 - [Overriding creation of `ClaimsPrincipal` instances](#Overriding-creation-of-ClaimsPrincipal-instances)
+- [Reading signatures from a different header](#Reading-signatures-from-a-different-header)
+- [Customizing the server-side header parsing](#Customizing-the-server-side-header-parsing)
 
 # Additional target stacks for verification
 Currently, we have support for [ASP.NET Core](Verifying-signatures-in-an-ASP.NET-Core-application) and [Owin](Verifying-signatures-in-an-OWIN-application) applications.
@@ -85,3 +87,9 @@ public static void ConfigureServices(IServiceCollection services) {
 ```
 
 There are several overloads to the `.UseClaimsPrincipalFactory()` method. Use the one that suits your needs best.
+
+# Reading signatures from a different header
+[TBA]
+
+# Customizing the server-side header parsing
+[TBA]
