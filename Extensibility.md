@@ -89,7 +89,97 @@ public static void ConfigureServices(IServiceCollection services) {
 There are several overloads to the `.UseClaimsPrincipalFactory()` method. Use the one that suits your needs best.
 
 # Reading signatures from a different header
-[TBA]
+
+By default, the signature is read from the `Authorization` header. You can override this behavior, by implementing a custom `IAuthenticationHeaderExtractor`. 
+
+An example:
+
+```cs
+public class CustomHeaderSupportingAuthenticationHeaderExtractor : IAuthenticationHeaderExtractor {
+    private readonly string _headerName;
+
+    public CustomHeaderSupportingAuthenticationHeaderExtractor(string headerName = "Authorization") {
+        _headerName = headerName ?? throw new ArgumentNullException(nameof(headerName));
+    }
+
+    public AuthenticationHeaderValue Extract(HttpRequest request) {
+        if (request == null) throw new ArgumentNullException(nameof(request));
+
+        var authHeader = request.Headers[_headerName];
+        if (authHeader == StringValues.Empty) {
+            return null;
+        }
+
+        var rawAuthHeader = (string) authHeader;
+        var separatorIndex = rawAuthHeader.IndexOf(' ');
+        var authScheme = rawAuthHeader.Substring(0, separatorIndex);
+        var authParam = rawAuthHeader.Substring(separatorIndex + 1);
+
+        return new AuthenticationHeaderValue(authScheme, authParam);
+    }
+}
+```
+
+And register this class in your IoC container:
+
+```cs
+public void ConfigureServices(IServiceCollection services) {
+    services
+        // ...
+        .AddSingleton<CustomHeaderSupportingAuthenticationHeaderExtractor>()
+        .AddHttpMessageSignatureVerification()
+        .UseAspNetCoreSignatureVerification()
+        .UseAuthenticationHeaderExtractor<CustomHeaderSupportingAuthenticationHeaderExtractor>()
+        // ...
+}
+```
 
 # Customizing the server-side header parsing
-[TBA]
+
+If you need to override the reading of the signature from the received HTTP request, and creating a custom `IAuthenticationHeaderExtractor` is not enough, you can also take matters into your own hands, by implementing a custom `ISignatureParser`.
+
+An example:
+
+```cs
+public class CustomSignatureParser : ISignatureParser {
+    public SignatureParsingResult Parse(HttpRequest request, SignedRequestAuthenticationOptions options) {
+        
+        // Your custom data extraction code here...
+        
+        var parsedSignature = new Signature {
+            KeyId = keyId,
+            Algorithm = string.IsNullOrEmpty(algorithm) ? null : algorithm.Trim(),
+            Created = created,
+            Expires = expires,
+            Headers = headerNames.Any() ? headerNames : null,
+            Nonce = nonce,
+            String = signature
+        };
+
+        try {
+            parsedSignature.Validate();
+        }
+        catch (ValidationException ex) {
+            return new SignatureParsingFailure(
+                "The specified request does not specify a valid signature in the request. See inner exception.",
+                ex);
+        }
+
+        return new SignatureParsingSuccess(parsedSignature);
+    }
+}
+```
+
+And register this class in your IoC container:
+
+```cs
+public void ConfigureServices(IServiceCollection services) {
+    services
+        // ...
+        .AddSingleton<CustomHeaderSupportingAuthenticationHeaderExtractor>()
+        .AddHttpMessageSignatureVerification()
+        .UseAspNetCoreSignatureVerification()
+        .UseSignatureParser<CustomSignatureParser>()
+        // ...
+}
+```
