@@ -75,8 +75,8 @@ The time span during which a `nonce` value is considered to be blocked, is confi
 ## Samples
 
 Samples are available in the repository source:
-  - [Console application (.NET 5)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/Console)
-  - [ASP.NET Core web application (.NET 5)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/AspNetCoreWebApplication)
-  - [OWIN web application (.NET Framework 4.7.2)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/OwinApplication)
+  - [Console application](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/Console)
+  - [ASP.NET Core web application](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/AspNetCoreWebApplication)
+  - [OWIN web application (.NET Framework)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/OwinApplication)
 
 [Contribute](https://github.com/firstcontributions/first-contributions).
