@@ -18,7 +18,7 @@ var services = new ServiceCollection()
     ...
 ```
 
-Instantiate an `ISigner` by using the registered `ISignerFactory`:
+Instantiate an `IRequestSigner` by using the registered `IRequestSignerFactory`:
 
 ```cs
 var signerFactory = provider.GetRequiredService<IRequestSignerFactory>();
@@ -28,7 +28,7 @@ var signer = signerFactory.Create(keyId, new SigningSettings {
 });
 ```
 
-Sign a `HttpRequestMessage` using the created `ISigner`:
+Sign a `HttpRequestMessage` using the created `IRequestSigner`:
 
 ```cs
 var httpRequest = new HttpRequestMessage(HttpMethod.Get, "https://www.dalion.eu");
@@ -133,7 +133,7 @@ public class ApiController : Controller {
 }
 ```
 
-This is basically the contents of the [ASP.NET Core web application (.NET 5)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/AspNetCoreWebApplication) sample.
+This is basically the contents of the [ASP.NET Core web application](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/AspNetCoreWebApplication) sample.
 
 ## Verifying signatures in an Owin application
 
