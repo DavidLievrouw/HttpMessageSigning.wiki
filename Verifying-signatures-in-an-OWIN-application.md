@@ -97,4 +97,4 @@ When the signature verification fails, a 401 - Unauthorized response code is ret
 
 ## Samples
 
-A sample is available in the repository source: [OWIN web application (.NET Framework 4.7.2)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/OwinApplication)
+A sample is available in the repository source: [OWIN web application (.NET Framework 4.8)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/OwinApplication)

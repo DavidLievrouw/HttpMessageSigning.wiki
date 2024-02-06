@@ -65,7 +65,7 @@ This configuration is optional, signing and verifying will not throw an `Excepti
 
 You can wire up a logging framework of your choice in the consuming application.
 
-[More information about logging in .NET Core](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/logging/?view=aspnetcore-3.1).
+[More information about logging in .NET Core](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/logging).
 
 ## Usage
 

@@ -188,4 +188,4 @@ public class UserInfoController : ApiController {
 }
 ```
 
-This is basically the contents of the [OWIN web application (.NET Framework 4.7.2)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/OwinApplication) sample.
+This is basically the contents of the [OWIN web application (.NET Framework 4.8)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/OwinApplication) sample.
