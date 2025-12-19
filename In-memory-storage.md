@@ -40,4 +40,4 @@ public static void ConfigureServices(IServiceCollection services) {
 
 ## Samples
 
-A sample is available in the repository source: [ASP.NET Core web application (.NET 8.0)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/AspNetCoreWebApplication)
+A sample is available in the repository source: [ASP.NET Core web application (.NET 10.0)](https://github.com/DavidLievrouw/HttpMessageSigning/tree/master/src/AspNetCoreWebApplication)
